@@ -1145,14 +1145,15 @@ const photographerShadowMat = carShadow.material.clone();
 const photographerShadowGeo = new THREE.PlaneGeometry(.88, .53);
 const photographerRadius = POD.r + .64;
 const photographerFrames = [
-  { crop: [25, 31, 212, 502], angle: -90, height: 1.8 },
-  { crop: [285, 53, 188, 479], angle: -150, height: 1.68 },
-  { crop: [473, 118, 267, 415], angle: -30, height: 1.45 },
-  { crop: [944, 118, 247, 418], angle: 30, height: 1.45 },
-  { crop: [1199, 51, 218, 482], angle: 90, height: 1.76 },
-  { crop: [1447, 39, 181, 495], angle: 150, height: 1.73 }
+  // The near pair is seen from behind and the far pair faces in toward the car.
+  { crop: [0, 62, 308, 488], angle: -30, height: 1.32 },
+  { crop: [311, 5, 195, 539], angle: -90, height: 1.74 },
+  { crop: [560, 10, 188, 525], angle: -150, height: 1.71 },
+  { crop: [855, 0, 219, 540], angle: 150, height: 1.76 },
+  { crop: [1116, 0, 231, 540], angle: 90, height: 1.78 },
+  { crop: [1347, 80, 303, 470], angle: 30, height: 1.28 }
 ];
-new THREE.TextureLoader().load('assets/ramp-photographers.png', atlas => {
+new THREE.TextureLoader().load('assets/ramp-photographers-aimed.png', atlas => {
   const { width, height } = atlas.image;
   atlas.colorSpace = THREE.SRGBColorSpace;
   atlas.minFilter = THREE.LinearFilter;
@@ -1515,7 +1516,8 @@ function frame(now) {
   // doors open, LEDs on, car photo emerges
   const open = smooth(clamp((curP - .1) / .1, 0, 1));
   doors.forEach(d => { d.hinge.rotation.y = d.sx * open * 1.95; });
-  const photoCrewOpacity = smooth(clamp((curP - .255) / .085, 0, 1)) * (1 - smooth(clamp((curP - .6) / .07, 0, 1)));
+  const rampSceneOpacity = 1 - smooth(clamp((curP - .6) / .06, 0, 1));
+  const photoCrewOpacity = smooth(clamp((curP - .285) / .055, 0, 1)) * rampSceneOpacity;
   photographers.visible = photoCrewOpacity > .04;
   photographerMaterials.forEach(material => { material.opacity = photoCrewOpacity; });
   photographerShadowMat.opacity = photoCrewOpacity * .72;
@@ -1524,7 +1526,7 @@ function frame(now) {
   // Move the flat photograph from the cargo doors to the lit podium.
   const roll = smooth(clamp((curP - .2) / .14, 0, 1));
   const carZ = THREE.MathUtils.lerp(-1.75, POD.z, roll);
-  const carOpacity = smooth(clamp((open - .55) / .45, 0, 1));
+  const carOpacity = smooth(clamp((open - .55) / .45, 0, 1)) * rampSceneOpacity;
   const carY = hAt(carZ);
   carPhoto.visible = carPhotoReady && carOpacity > .055;
   carPhotoMat.opacity = carOpacity;
@@ -1542,7 +1544,7 @@ function frame(now) {
   // camera
   smx += (mx - smx) * .04; smy += (my - smy) * .04;
   const heroK = 1 - clamp(scrollY / innerHeight, 0, 1), narrow = innerWidth < 760;
-  const rampFraming = smooth(clamp((curP - .11) / .055, 0, 1)) * (1 - smooth(clamp((curP - .63) / .06, 0, 1)));
+  const rampFraming = smooth(clamp((curP - .11) / .04, 0, 1)) * (1 - smooth(clamp((curP - .66) / .045, 0, 1)));
   const cTarget = path(CAM, curP), lTarget = path(LOOK, curP);
   if (narrow) cTarget.multiplyScalar(1.25);
   else cTarget.z += (clamp(1.78 / (W / H), 1, 1.5) - 1) * 80 * heroK; // pull back on narrower screens so the whole jet fits next to the text
@@ -1550,7 +1552,12 @@ function frame(now) {
   camPos.lerp(cTarget, Math.min(1, dt * 2.5)); camLook.lerp(lTarget, Math.min(1, dt * 2.5));
   const offAxis = 1 - rampFraming;
   camera.position.set((camPos.x + smx * .8) * offAxis, camPos.y - smy * .4 * offAxis, camPos.z);
-  camera.lookAt((camLook.x - (narrow ? 0 : 3.6 * heroK)) * offAxis, camLook.y + (narrow ? 2.4 * heroK * offAxis : 0), camLook.z);
+  const rampFocusY = carPhoto.position.y + carPhoto.scale.y / 2;
+  camera.lookAt(
+    (camLook.x - (narrow ? 0 : 3.6 * heroK)) * offAxis,
+    THREE.MathUtils.lerp(camLook.y + (narrow ? 2.4 * heroK : 0), rampFocusY, rampFraming),
+    THREE.MathUtils.lerp(camLook.z, carZ, rampFraming)
+  );
   rainU.uTime.value = t; lens.uniforms.uTime.value = t;
   composer.render();
 }
