@@ -727,11 +727,9 @@ h2 .hl,.sec h2 .hl{font-weight:700;color:inherit}
 .mq span.it::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--acc)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .marq:hover .mq{animation-play-state:paused}
-.cur{position:fixed;left:0;top:0;z-index:90;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;opacity:0}
-.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff}
 .chap{position:fixed;right:clamp(16px,2.2vw,32px);top:50%;z-index:40;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font:400 9px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#8C93A1;mix-blend-mode:difference;pointer-events:none;transition:opacity .4s}
 .chap b{font-weight:400;color:#fff;margin-bottom:14px}
-@media (hover:none),(max-width:900px){.cur,.chap{display:none}}
+@media (hover:none),(max-width:900px){.chap{display:none}}
 @media (prefers-reduced-motion:reduce){.mask{clip-path:none;transform:none}.mq{animation:none}}
 </style>
 <style id="read">
@@ -866,7 +864,6 @@ body{font-weight:400}
 @media (max-width:390px){.hd .wrap{padding-inline:16px;gap:8px}.hd .brand-car{display:none}.lang-b{width:28px}}
 </style>
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
-<div class="cur" id="cur" aria-hidden="true"></div>
 <div class="chap" id="chap" aria-hidden="true"><b id="chapN">01</b><span id="chapT"></span></div>
 <script>
 {
@@ -896,12 +893,8 @@ body{font-weight:400}
   };
   addEventListener('scroll', tick, { passive: true }); document.querySelectorAll('.lang-b').forEach(b => b.addEventListener('click', () => setTimeout(tick)));
   tick();
-  // custom cursor + magnetic buttons (mouse only)
+  // magnetic buttons (mouse only)
   if (!reduce && matchMedia('(hover:hover)').matches) {
-    const cur = document.getElementById('cur'); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.style.opacity = 1; const over = e.target.closest('a,button,.tab,.chip,input,textarea'); cur.classList.toggle('big', !!over && !e.target.closest('input,textarea')); });
-    document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
-    const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); }; loop();
     document.querySelectorAll('.btn').forEach(b => {
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 14}px, ${((e.clientY - r.top) / r.height - .5) * 10}px)`; });
       b.addEventListener('pointerleave', () => { b.style.transform = ''; });
