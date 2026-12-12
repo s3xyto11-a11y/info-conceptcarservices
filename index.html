@@ -940,8 +940,18 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const path = (stops, p) => { if (p <= stops[0].p) return stops[0].v.clone(); for (let i = 1; i < stops.length; i++) { const a = stops[i - 1], b = stops[i]; if (p <= b.p) return a.v.clone().lerp(b.v, smooth((p - a.p) / (b.p - a.p))); } return stops[stops.length - 1].v.clone(); };
 
 // camera story along the page: hanging container → lowered → doors → car photo emerges → the yard
-const CAM = [{ p: 0, v: V(-2, 8, 36) }, { p: .1, v: V(-6, 3.6, 19) }, { p: .18, v: V(2.5, 2.3, 14.5) }, { p: .3, v: V(4.5, 2, 18) }, { p: .44, v: V(7, 2.8, 20) }, { p: .58, v: V(10, 5, 24) }, { p: .66, v: V(5, 9, 27) }, { p: .73, v: V(26, 14, -8) }, { p: .8, v: V(9, 8, 14) }, { p: .9, v: V(-10, 13, 18) }, { p: 1, v: V(-22, 18, 30) }];
-const LOOK = [{ p: 0, v: V(-8, 4.5, -14) }, { p: .1, v: V(0, 1.8, 0) }, { p: .18, v: V(0, 1.2, 3) }, { p: .3, v: V(0, 1, 9.5) }, { p: .44, v: V(0, 1, 11.5) }, { p: .58, v: V(0, 1.5, 4) }, { p: .66, v: V(0, 2.5, -24) }, { p: .73, v: V(0, 3, -45) }, { p: .8, v: V(0, 5, -95) }, { p: .9, v: V(0, 22, -210) }, { p: 1, v: V(0, 14, -220) }];
+const CAM = [
+  { p: 0, v: V(-2, 8, 36) }, { p: .1, v: V(-4, 4, 24) },
+  { p: .165, v: V(0, 4.7, 24) }, { p: .34, v: V(0, 5.2, 25.5) }, { p: .62, v: V(0, 5.5, 26) },
+  { p: .69, v: V(5, 9, 28) }, { p: .73, v: V(26, 14, -8) }, { p: .8, v: V(9, 8, 14) },
+  { p: .9, v: V(-10, 13, 18) }, { p: 1, v: V(-22, 18, 30) }
+];
+const LOOK = [
+  { p: 0, v: V(-8, 4.5, -14) }, { p: .1, v: V(0, 2, 1) },
+  { p: .165, v: V(0, 2.4, 6) }, { p: .34, v: V(0, 2.55, 10.4) }, { p: .62, v: V(0, 2.55, 10.4) },
+  { p: .69, v: V(0, 3, -26) }, { p: .73, v: V(0, 3, -45) }, { p: .8, v: V(0, 5, -95) },
+  { p: .9, v: V(0, 22, -210) }, { p: 1, v: V(0, 14, -220) }
+];
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const DPR = Math.min(devicePixelRatio || 1, 1.5);
@@ -1126,21 +1136,21 @@ const podSpot = new THREE.SpotLight(0xe6eeff, 0, 26, .48, .6, 1.2); podSpot.posi
 const hAt = z => POD.h * clamp((z - POD.r0) / (POD.r1 - POD.r0), 0, 1);
 const slopeAt = z => Math.atan2(hAt(z + .3) - hAt(z - .3), .6);
 
-// Six photographic cutouts around the ramp, with the cameras aimed into the lane.
+// The six positions are 60° apart around the parking spot, with the driving lane open.
 const photographers = new THREE.Group();
 photographers.visible = false;
 scene.add(photographers);
 const photographerMaterials = [];
 const photographerShadowMat = carShadow.material.clone();
 const photographerShadowGeo = new THREE.PlaneGeometry(.88, .53);
-// Atlas crop in pixels, then the position and height in the scene.
+const photographerRadius = POD.r + .64;
 const photographerFrames = [
-  { crop: [25, 31, 212, 502], x: -2.1, z: 3.8, height: 1.8 },
-  { crop: [285, 53, 188, 479], x: -2.42, z: 5.7, height: 1.68 },
-  { crop: [473, 118, 267, 415], x: -2.66, z: 7.65, height: 1.45 },
-  { crop: [944, 118, 247, 418], x: 2.19, z: 7.45, height: 1.45 },
-  { crop: [1199, 51, 218, 482], x: 2.49, z: 5.65, height: 1.76 },
-  { crop: [1447, 39, 181, 495], x: 2.13, z: 3.9, height: 1.73 }
+  { crop: [25, 31, 212, 502], angle: -90, height: 1.8 },
+  { crop: [285, 53, 188, 479], angle: -150, height: 1.68 },
+  { crop: [473, 118, 267, 415], angle: -30, height: 1.45 },
+  { crop: [944, 118, 247, 418], angle: 30, height: 1.45 },
+  { crop: [1199, 51, 218, 482], angle: 90, height: 1.76 },
+  { crop: [1447, 39, 181, 495], angle: 150, height: 1.73 }
 ];
 new THREE.TextureLoader().load('assets/ramp-photographers.png', atlas => {
   const { width, height } = atlas.image;
@@ -1156,14 +1166,16 @@ new THREE.TextureLoader().load('assets/ramp-photographers.png', atlas => {
       map, transparent: true, depthWrite: false, alphaTest: .04, toneMapped: false
     });
     const person = new THREE.Sprite(material);
+    const angle = THREE.MathUtils.degToRad(frame.angle);
+    const x = photographerRadius * Math.sin(angle), z = POD.z + photographerRadius * Math.cos(angle);
     person.center.set(.5, 0);
-    person.position.set(frame.x, .026, frame.z);
+    person.position.set(x, .026, z);
     person.scale.set(frame.height * cropWidth / cropHeight, frame.height, 1);
     photographers.add(person);
     photographerMaterials.push(material);
     const shadow = new THREE.Mesh(photographerShadowGeo, photographerShadowMat);
     shadow.rotation.x = -Math.PI / 2;
-    shadow.position.set(frame.x, .014, frame.z);
+    shadow.position.set(x, .014, z);
     photographers.add(shadow);
   }
 });
@@ -1503,7 +1515,7 @@ function frame(now) {
   // doors open, LEDs on, car photo emerges
   const open = smooth(clamp((curP - .1) / .1, 0, 1));
   doors.forEach(d => { d.hinge.rotation.y = d.sx * open * 1.95; });
-  const photoCrewOpacity = smooth(clamp((curP - .1) / .06, 0, 1)) * (1 - smooth(clamp((curP - .59) / .1, 0, 1)));
+  const photoCrewOpacity = smooth(clamp((curP - .255) / .085, 0, 1)) * (1 - smooth(clamp((curP - .6) / .07, 0, 1)));
   photographers.visible = photoCrewOpacity > .04;
   photographerMaterials.forEach(material => { material.opacity = photoCrewOpacity; });
   photographerShadowMat.opacity = photoCrewOpacity * .72;
@@ -1511,16 +1523,15 @@ function frame(now) {
   ledMat.color.setRGB(2 * led, 2.3 * led, 2.8 * led); insideLight.intensity = 8 * led; insideLight2.intensity = 6 * led;
   // Move the flat photograph from the cargo doors to the lit podium.
   const roll = smooth(clamp((curP - .2) / .14, 0, 1));
-  const carZ = roll * POD.z;
+  const carZ = THREE.MathUtils.lerp(-1.75, POD.z, roll);
   const carOpacity = smooth(clamp((open - .55) / .45, 0, 1));
   const carY = hAt(carZ);
   carPhoto.visible = carPhotoReady && carOpacity > .055;
   carPhotoMat.opacity = carOpacity;
   carPhoto.position.set(0, carY + .045, carZ);
-  carPhoto.rotation.x = -slopeAt(carZ);
   carShadow.visible = carPhoto.visible;
   carShadow.material.opacity = carOpacity * .72;
-  const carShadowZ = carZ - .72;
+  const carShadowZ = carZ - 1.4;
   carShadow.position.set(0, hAt(carShadowZ) + .012, carShadowZ);
   carShadow.rotation.x = -Math.PI / 2 - slopeAt(carShadowZ);
   const pg = smooth(clamp((curP - .16) / .1, 0, 1));
@@ -1531,12 +1542,15 @@ function frame(now) {
   // camera
   smx += (mx - smx) * .04; smy += (my - smy) * .04;
   const heroK = 1 - clamp(scrollY / innerHeight, 0, 1), narrow = innerWidth < 760;
+  const rampFraming = smooth(clamp((curP - .11) / .055, 0, 1)) * (1 - smooth(clamp((curP - .63) / .06, 0, 1)));
   const cTarget = path(CAM, curP), lTarget = path(LOOK, curP);
   if (narrow) cTarget.multiplyScalar(1.25);
   else cTarget.z += (clamp(1.78 / (W / H), 1, 1.5) - 1) * 80 * heroK; // pull back on narrower screens so the whole jet fits next to the text
+  cTarget.z += Math.max(0, .68 - W / H) * 38 * rampFraming;
   camPos.lerp(cTarget, Math.min(1, dt * 2.5)); camLook.lerp(lTarget, Math.min(1, dt * 2.5));
-  camera.position.set(camPos.x + smx * .8, camPos.y - smy * .4, camPos.z);
-  camera.lookAt(camLook.x - (narrow ? 0 : 3.6 * heroK), camLook.y + (narrow ? 2.4 * heroK : 0), camLook.z);
+  const offAxis = 1 - rampFraming;
+  camera.position.set((camPos.x + smx * .8) * offAxis, camPos.y - smy * .4 * offAxis, camPos.z);
+  camera.lookAt((camLook.x - (narrow ? 0 : 3.6 * heroK)) * offAxis, camLook.y + (narrow ? 2.4 * heroK * offAxis : 0), camLook.z);
   rainU.uTime.value = t; lens.uniforms.uTime.value = t;
   composer.render();
 }
