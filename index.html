@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concept Car Services Ltd. – Premium-Handling für Concept Cars</title>
-<meta name="claude:search" content="Logistics-themed 3D website for Concept Car Services, a concept car handling company in Stara Zagora. A night port scene in the rain: a cargo jet lands out of the fog, lifts its nose and a scissor loader lowers a branded air container; on scroll its doors open under LED light and a concept car under a satin cover rolls out as you scroll, up a ramp onto a lit turntable podium where the cover lifts and the car spins, with a live loading-securing-unloading-handover status panel; at the end a tug pushes the jet back, it turns and takes off into the fog with tyre smoke and runway spray; services, approach, process, about, a filterable photo and video gallery with a full-screen lightbox, and a contact form in German, English and Bulgarian.">
+<meta name="claude:search" content="Logistics-themed 3D website for Concept Car Services, a concept car handling company in Stara Zagora. A night port scene in the rain: a Boeing 747-400F lands out of the fog, lifts its nose and a scissor loader lowers a branded air container; on scroll its doors open under LED light and a concept car under a satin cover rolls out as you scroll, up a ramp onto a lit turntable podium where the cover lifts and the car spins, with a live loading-securing-unloading-handover status panel; at the end a tug pushes the jet back, it turns and takes off into the fog with tyre smoke and runway spray; services, approach, process, about, a filterable photo and video gallery with a full-screen lightbox, and a contact form in German, English and Bulgarian.">
 <meta name="description" content="Concept Car Services Ltd. aus Stara Zagora, Bulgarien: Handling, Logistik und Betreuung von Concept Cars für Shootings, Events und Messen – weltweit.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2/600.css">
@@ -930,6 +930,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const canvas = document.getElementById('planet');
@@ -1202,10 +1203,11 @@ const ship = new THREE.Group(); ship.position.set(-100, 0, -80); scene.add(ship)
   lamp(16.5, 31.6, ZS, new THREE.Color(4, 4, 4)); lamp(-60, 9, ZS + 12, new THREE.Color(.3, 4, .6)); lamp(-60, 9, ZS - 12, new THREE.Color(4, .2, .2)); lamp(60, 9, ZS, new THREE.Color(4, 4, 4));
   for (let x = -54; x <= 52; x += 13) { const f = new THREE.Mesh(new THREE.BoxGeometry(1.2, .35, .35), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 3.4, 2.4) })); f.position.set(x, 8.2, ZS + 12.2); ship.add(f); }
 }
-// ---------- cargo jet: lands out of the fog, nose visor lifts, air container comes out ----------
+// ---------- Boeing 747-400F ----------
 const NZ = 1.3, CY = 4.4, FLOOR = 2.2; // parked nose position (world z), fuselage axis height, cargo floor height
-const plane = new THREE.Group(); plane.position.set(0, 0, NZ); plane.rotation.order = 'YXZ'; scene.add(plane);
+const plane = new THREE.Group(); plane.name = 'Boeing 747-400F'; plane.position.set(0, 0, NZ); plane.rotation.order = 'YXZ'; scene.add(plane);
 const gearParts = [];
+const engineWakeOrigins = [];
 const beaconMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .2, .2) });
 const strobeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0, 0, 0) });
 const landMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 6, 5.5) });
@@ -1215,46 +1217,113 @@ const makeHull = () => tex(1024, 2048, (g, w, h) => {
   // cheatline on both sides (u .25 = +x side, u .75 = -x side)
   g.fillStyle = '#16337f'; g.fillRect(w * .215, 0, w * .05, h); g.fillRect(w * .735, 0, w * .05, h);
   g.fillStyle = '#E8262E'; g.fillRect(w * .205, 0, w * .008, h); g.fillRect(w * .787, 0, w * .008, h);
-  // windows row above the cheatline
-  g.fillStyle = '#1b2232'; for (let y = h * .55; y < h * .96; y += 34) { g.fillRect(w * .292, y, 10, 16); g.fillRect(w * .698, y, 10, 16); }
   g.font = `400 ${w * .042}px Michroma, Verdana, sans-serif`; g.fillStyle = '#16337f'; g.textBaseline = 'middle';
-  g.save(); g.translate(w * .345, h * .12); g.rotate(Math.PI / 2); g.fillText('CONCEPT CAR SERVICES', 0, 0); g.restore();
-  g.save(); g.translate(w * .655, h * .88); g.rotate(-Math.PI / 2); g.fillText('CONCEPT CAR SERVICES', 0, 0); g.restore();
+  g.save(); g.translate(w * .345, h * .12); g.rotate(Math.PI / 2); g.fillText('CONCEPT CAR SERVICES', 0, 0); g.fillText('747-400F', h * .63, 0); g.restore();
+  g.save(); g.translate(w * .655, h * .88); g.rotate(-Math.PI / 2); g.fillText('CONCEPT CAR SERVICES', 0, 0); g.fillText('747-400F', h * .63, 0); g.restore();
 });
 const hullMat = new THREE.MeshStandardMaterial({ map: makeHull(), metalness: .35, roughness: .42 });
 document.fonts && document.fonts.ready.then(() => { hullMat.map = makeHull(); hullMat.needsUpdate = true; });
+const whiteHullMat = new THREE.MeshStandardMaterial({ color: 0xd3d7de, metalness: .35, roughness: .42 });
 const greyMat = new THREE.MeshStandardMaterial({ color: 0xb9bec7, metalness: .45, roughness: .45 });
 const darkMat = new THREE.MeshStandardMaterial({ color: 0x14171d, metalness: .5, roughness: .55 });
 const navyMat = new THREE.MeshStandardMaterial({ color: 0x16337f, metalness: .3, roughness: .5 });
 {
   // fuselage (open at the front so the container is visible inside)
-  const fl = 26;
+  const fl = 32;
   const body = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, fl, 40, 1, true), hullMat); body.rotation.x = Math.PI / 2; body.position.set(0, CY, -4.7 - fl / 2); plane.add(body);
   const innerHull = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.55, fl, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0x0c0f15, roughness: .8, side: THREE.BackSide })); innerHull.rotation.x = Math.PI / 2; innerHull.position.copy(body.position); plane.add(innerHull);
   const cabinFloor = new THREE.Mesh(new THREE.PlaneGeometry(4.6, fl), new THREE.MeshStandardMaterial({ color: 0x23262d, roughness: .8 })); cabinFloor.rotation.x = -Math.PI / 2; cabinFloor.position.set(0, FLOOR - .01, -4.7 - fl / 2); plane.add(cabinFloor);
   const bulk = new THREE.Mesh(new THREE.CircleGeometry(2.55, 40), new THREE.MeshStandardMaterial({ color: 0x0c0f15 })); bulk.position.set(0, CY, -4.7 - fl + .2); plane.add(bulk);
-  // tail cone, swept up
-  const tail = new THREE.Mesh(new THREE.CylinderGeometry(.5, 2.6, 10, 40), hullMat); tail.rotation.x = -Math.PI / 2 - .08; tail.position.set(0, CY + .5, -4.7 - fl - 5); plane.add(tail);
-  // upper deck hump + cockpit
-  const hump = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 9, 32), hullMat); hump.rotation.x = Math.PI / 2; hump.scale.set(1, 1, .9); hump.position.set(0, CY + 2.6, -11); plane.add(hump);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 16), hullMat); cap.scale.set(1, .9, 1.2); cap.position.set(0, CY + 2.6, -6.6); plane.add(cap);
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(1.7, .32, .5), new THREE.MeshBasicMaterial({ color: new THREE.Color(.18, .32, .5) })); glass.position.set(0, CY + 3.2, -5.05); glass.rotation.x = .55; plane.add(glass);
-  // wings (low, swept) built from one planform
+  // The tail cone rises toward the rear while its front ring matches the fuselage.
+  const tailLength = 12;
+  const tailGeometry = new THREE.CylinderGeometry(.38, 2.6, tailLength, 40);
+  tailGeometry.rotateX(-Math.PI / 2);
+  const tailVertices = tailGeometry.attributes.position;
+  for (let i = 0; i < tailVertices.count; i++) {
+    tailVertices.setY(i, tailVertices.getY(i) + (0.5 - tailVertices.getZ(i) / tailLength) * 1.25);
+  }
+  tailGeometry.computeVertexNormals();
+  const tail = new THREE.Mesh(tailGeometry, whiteHullMat);
+  tail.position.set(0, CY, -4.7 - fl - tailLength / 2);
+  plane.add(tail);
+
+  // The freighter's short upper deck blends into the fuselage behind the cockpit.
+  const deckSections = new THREE.CatmullRomCurve3([
+    V(-3.3, .04, .05), V(-4.3, 1.32, .98), V(-5.9, 1.88, 1.78),
+    V(-8, 1.92, 1.86), V(-10.7, 1.78, 1.63), V(-13.5, 1.49, 1.04),
+    V(-16.5, .82, .33), V(-18, .05, .08)
+  ]);
+  const deckPoint = (t, angle, offset = 0) => {
+    const section = deckSections.getPoint(t);
+    return V((section.y + offset) * Math.cos(angle), CY + 1.96 + (section.z + offset) * Math.sin(angle), section.x);
+  };
+  const deck = new ParametricGeometry((u, v, target) => target.copy(deckPoint(u, v * Math.PI * 2)), 64, 40);
+  plane.add(new THREE.Mesh(deck, whiteHullMat));
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x182b48, metalness: .2, roughness: .24, emissive: 0x213c61, emissiveIntensity: .28
+  });
+  // Separate panes follow the curve of the flight deck, leaving frames between them.
+  for (const [from, to, start, end] of [
+    [.146, .254, .82, 1.21], [.146, .254, 1.27, 1.54],
+    [.146, .254, 1.60, 1.87], [.146, .254, 1.93, 2.32],
+    [.262, .349, .66, 1.02], [.262, .349, 2.12, 2.48]
+  ]) {
+    const pane = new ParametricGeometry((u, v, target) => {
+      const t = THREE.MathUtils.lerp(from, to, u);
+      target.copy(deckPoint(t, THREE.MathUtils.lerp(start, end, v) - .08 * u, .024));
+    }, 8, 8);
+    plane.add(new THREE.Mesh(pane, glassMat));
+  }
+
+  // Swept low wing with a slight rise toward the tip.
   const planform = (pts, depth) => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => sh.lineTo(p[0], p[1])); const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false }); g.rotateX(Math.PI / 2); return g; };
-  const wing = new THREE.Mesh(planform([[-17, -26], [0, -15], [17, -26], [17, -28.6], [0, -24], [-17, -28.6]], .32), greyMat); wing.position.y = CY - 1.1; plane.add(wing);
-  const stab = new THREE.Mesh(planform([[-7, -38], [0, -34], [7, -38], [7, -39.6], [0, -38.2], [-7, -39.6]], .22), greyMat); stab.position.y = CY + 1.4; plane.add(stab);
+  const wingY = CY - 1.1;
+  const wingSweep = x => -15.5 - .73 * Math.abs(x);
+  const wingGeometry = planform([
+    [-21.5, -31.2], [-6, -19.9], [0, -15.5], [6, -19.9], [21.5, -31.2],
+    [21.5, -33], [8, -27.7], [0, -26.4], [-8, -27.7], [-21.5, -33]
+  ], .46);
+  const wingVertices = wingGeometry.attributes.position;
+  for (let i = 0; i < wingVertices.count; i++) {
+    const span = Math.abs(wingVertices.getX(i)) / 21.5;
+    wingVertices.setY(i, wingVertices.getY(i) * (1 - .7 * span) + span * 1.12);
+  }
+  wingGeometry.computeVertexNormals();
+  const wing = new THREE.Mesh(wingGeometry, greyMat); wing.position.y = wingY; plane.add(wing);
+  for (const side of [-1, 1]) {
+    const tip = new THREE.Shape();
+    tip.moveTo(31.2, 0); tip.lineTo(32.75, 1.7); tip.lineTo(33.55, 1.7); tip.lineTo(33, 0); tip.closePath();
+    const geometry = new THREE.ExtrudeGeometry(tip, { depth: .14, bevelEnabled: false });
+    geometry.rotateY(Math.PI / 2);
+    geometry.rotateZ(-side * .26);
+    const winglet = new THREE.Mesh(geometry, navyMat);
+    winglet.position.set(side * 21.43, wingY + 1.04, 0);
+    plane.add(winglet);
+  }
+  const stab = new THREE.Mesh(planform([[-7.6, -44.4], [0, -39.7], [7.6, -44.4], [7.6, -46.1], [0, -44.5], [-7.6, -46.1]], .22), greyMat); stab.position.y = CY + 1.45; plane.add(stab);
   // vertical fin in brand navy with CCS decal
-  const fs = new THREE.Shape(); fs.moveTo(33, 0); fs.lineTo(40.2, 8.4); fs.lineTo(42, 8.4); fs.lineTo(41.2, 0); fs.lineTo(33, 0);
+  const fs = new THREE.Shape(); fs.moveTo(36.8, 0); fs.lineTo(39.2, 1.5); fs.lineTo(44, 8.8); fs.lineTo(46.4, 8.8); fs.lineTo(45.4, 0); fs.closePath();
   const fg = new THREE.ExtrudeGeometry(fs, { depth: .3, bevelEnabled: false }); fg.rotateY(Math.PI / 2);
   const fin = new THREE.Mesh(fg, navyMat); fin.position.set(-.15, CY + 2.2, 0); plane.add(fin);
   const decal = tex(256, 128, (c, w, h) => { c.fillStyle = '#16337f'; c.fillRect(0, 0, w, h); c.fillStyle = '#EEF0F3'; c.font = `400 ${h * .4}px Michroma, Verdana, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CCS', w / 2, h * .45); c.fillStyle = '#E8262E'; c.fillRect(w * .3, h * .74, w * .4, 6); });
-  for (const sx of [1, -1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.5), new THREE.MeshBasicMaterial({ map: decal, color: new THREE.Color(.75, .75, .75) })); d.position.set(sx * .17, CY + 6.6, -39.6); d.rotation.y = sx * Math.PI / 2; plane.add(d); }
-  // four engines under the wing
-  for (const ex of [-11.5, -6.5, 6.5, 11.5]) {
-    const lez = -15 - 11 / 17 * Math.abs(ex);
-    const nac = new THREE.Mesh(new THREE.CylinderGeometry(.78, .62, 3.6, 28), greyMat); nac.rotation.x = Math.PI / 2; nac.position.set(ex, CY - 2.15, lez + .2); plane.add(nac);
-    const inlet = new THREE.Mesh(new THREE.CircleGeometry(.7, 28), darkMat); inlet.position.set(ex, CY - 2.15, lez + 2.01); plane.add(inlet);
-    const pylon = new THREE.Mesh(new THREE.BoxGeometry(.18, .7, 2.4), greyMat); pylon.position.set(ex, CY - 1.45, lez - .6); plane.add(pylon);
+  for (const sx of [1, -1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), new THREE.MeshBasicMaterial({ map: decal, color: new THREE.Color(.75, .75, .75) })); d.position.set(sx * .17, CY + 7.7, -43.6); d.rotation.y = sx * Math.PI / 2; plane.add(d); }
+  // Two underwing turbofans per side, with rounded intakes and recessed fans.
+  const nacelleGeometry = new THREE.LatheGeometry([
+    [.53, -2.15], [.69, -1.65], [.88, -.7], [1.01, .7], [.99, 1.55],
+    [.93, 1.97], [.83, 2.05], [.76, 1.91], [.74, 1.43]
+  ].map(([radius, z]) => new THREE.Vector2(radius, z)), 40);
+  const fanGeometry = new THREE.CircleGeometry(.75, 32);
+  const spinnerGeometry = new THREE.ConeGeometry(.29, .45, 28);
+  const pylonGeometry = new THREE.BoxGeometry(.25, .92, 2.6);
+  for (const ex of [-14.6, -7.5, 7.5, 14.6]) {
+    const engine = new THREE.Group();
+    engine.position.set(ex, CY - 2.32 + .035 * Math.abs(ex), wingSweep(ex) - .15);
+    const nacelle = new THREE.Mesh(nacelleGeometry, greyMat); nacelle.rotation.x = Math.PI / 2; engine.add(nacelle);
+    const fan = new THREE.Mesh(fanGeometry, darkMat); fan.position.z = 1.43; engine.add(fan);
+    const spinner = new THREE.Mesh(spinnerGeometry, greyMat); spinner.rotation.x = Math.PI / 2; spinner.position.z = 1.62; engine.add(spinner);
+    const pylon = new THREE.Mesh(pylonGeometry, greyMat); pylon.position.set(0, 1.15, -1.05); engine.add(pylon);
+    plane.add(engine);
+    engineWakeOrigins.push(V(ex, .4, engine.position.z - 2.15));
   }
   // landing gear
   const tyre = new THREE.MeshStandardMaterial({ color: 0x0a0b0d, roughness: .9 });
@@ -1264,18 +1333,18 @@ const navyMat = new THREE.MeshStandardMaterial({ color: 0x16337f, metalness: .3,
   const ns = new THREE.Mesh(new THREE.BoxGeometry(.18, CY - 2.6, .18), darkMat); ns.position.set(0, (CY - 2.6) / 2 + .55, -7.6); plane.add(ns); gearParts.push(ns);
   // lights: red beacons, white wingtip strobes, red/green nav, landing lights
   const dot = (m, x, y, z, r = .16) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), m); b.position.set(x, y, z); plane.add(b); };
-  dot(beaconMat, 0, CY + 3.3, -12); dot(beaconMat, 0, CY - 2.7, -16);
-  dot(strobeMat, 17.1, CY - 1, -27.4); dot(strobeMat, -17.1, CY - 1, -27.4); dot(strobeMat, 0, CY + 1, -40.9);
-  dot(new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .15, .15) }), 17.2, CY - .9, -26.6, .12);
-  dot(new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, 4, .5) }), -17.2, CY - .9, -26.6, .12);
+  dot(beaconMat, 0, CY + 3.85, -9); dot(beaconMat, 0, CY - 2.7, -16);
+  dot(strobeMat, 21.58, wingY + 1.12, -32.9); dot(strobeMat, -21.58, wingY + 1.12, -32.9); dot(strobeMat, 0, CY + 1.25, -48.72);
+  dot(new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .15, .15) }), 21.54, wingY + 1.14, -31.3, .12);
+  dot(new THREE.MeshBasicMaterial({ color: new THREE.Color(.15, 4, .5) }), -21.54, wingY + 1.14, -31.3, .12);
   dot(landMat, 3.2, CY - 1.15, -16.6, .22); dot(landMat, -3.2, CY - 1.15, -16.6, .22); dot(landMat, 0, 1.6, -7.2, .18);
 }
 // nose visor on a hinge at the top of the fuselage
 const visor = new THREE.Group(); visor.position.set(0, CY + 2.6, -4.7); plane.add(visor);
 {
-  const dg = new THREE.SphereGeometry(2.6, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); dg.rotateX(Math.PI / 2); dg.scale(1, .94, 1.15);
-  const dome = new THREE.Mesh(dg, new THREE.MeshStandardMaterial({ color: 0x8f96a1, metalness: .3, roughness: .6, side: THREE.DoubleSide })); dome.position.y = -2.6; visor.add(dome);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(2.6, .05, 8, 64), darkMat); rim.position.y = -2.6; visor.add(rim);
+  const dg = new THREE.SphereGeometry(2.6, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); dg.rotateX(Math.PI / 2); dg.scale(1, 1, 1.35);
+  const dome = new THREE.Mesh(dg, whiteHullMat); dome.position.y = -2.6; visor.add(dome);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(2.6, .035, 8, 64), darkMat); rim.position.y = -2.6; visor.add(rim);
 }
 const cargoLight = new THREE.PointLight(0xffe2b8, 0, 14, 1.5); cargoLight.position.set(0, CY + 1.2, -7); plane.add(cargoLight);
 const landSpot = new THREE.SpotLight(0xffffff, 0, 38, .3, .55, 1.2); landSpot.position.set(0, CY - 1, -14); landSpot.target.position.set(0, 0, 12); plane.add(landSpot, landSpot.target);
@@ -1324,7 +1393,7 @@ for (let i = 0; i < 160; i++) { const m = new THREE.Sprite(new THREE.SpriteMater
 let puffI = 0;
 const spawn = (p, v, max, s0, s1, a, col) => { const q = puffs[puffI = (puffI + 1) % puffs.length]; q.m.position.copy(p); q.v.copy(v); Object.assign(q, { life: 0, max, s0, s1, a }); q.m.material.color.set(col); q.m.visible = true; };
 const stepPuffs = dt => puffs.forEach(q => { if (!q.m.visible) return; q.life += dt; const k = q.life / q.max; if (k >= 1) { q.m.visible = false; return; } q.m.position.addScaledVector(q.v, dt); q.v.multiplyScalar(1 - dt * 1.6); q.v.y += dt * .6; const sc = q.s0 + (q.s1 - q.s0) * ease(k); q.m.scale.set(sc, sc, sc); q.m.material.opacity = q.a * (1 - k) * Math.min(1, k * 8); });
-const MAINS = [V(-2.4, .3, -21.9), V(2.4, .3, -21.9)], ENG = [V(-11.5, .4, -25), V(-6.5, .4, -22), V(6.5, .4, -22), V(11.5, .4, -25)];
+const MAINS = [V(-2.4, .3, -21.9), V(2.4, .3, -21.9)];
 const wp = new THREE.Vector3(), wv = new THREE.Vector3(), rnd = (a, b) => a + Math.random() * (b - a);
 const tmpV = new THREE.Vector3();
 // place the jet by its main-gear point, heading (yaw) and nose-up pitch
@@ -1409,7 +1478,7 @@ function frame(now) {
     plane.updateMatrixWorld();
     if (prevIc < 3 && ic >= 3 && ic < 3.6) MAINS.forEach(m => { for (let i = 0; i < 14; i++) { wp.copy(m).applyMatrix4(plane.matrixWorld); spawn(wp, wv.set(rnd(-1.5, 1.5), rnd(.3, 1.2), rnd(-14, -4)), rnd(1.6, 2.8), 1.2, rnd(6, 10), .7, 0xdfe4ec); } });
     if (ic > 3 && ic < 4.7 && curP < .1) MAINS.forEach(m => { if (Math.random() < .7) { wp.copy(m).applyMatrix4(plane.matrixWorld); spawn(wp, wv.set(rnd(-2, 2), rnd(.5, 1.5), rnd(-18, -8) * (1 - (ic - 3) / 1.7)), .9, 1.4, 7, .34, 0xd3dbe8); } });
-    if (rollU > .05 && cl < .1) ENG.forEach(m => { if (Math.random() < .5 + rollU * .5) { wp.copy(m).applyMatrix4(plane.matrixWorld); wv.set(rnd(-1, 1), rnd(.3, 1.4), rnd(10, 22) * rollU); wv.applyAxisAngle(V(0, 1, 0), plane.rotation.y); spawn(wp, wv, 1.5, 2, 12, .26, 0xd3dbe8); } });
+    if (rollU > .05 && cl < .1) engineWakeOrigins.forEach(m => { if (Math.random() < .5 + rollU * .5) { wp.copy(m).applyMatrix4(plane.matrixWorld); wv.set(rnd(-1, 1), rnd(.3, 1.4), rnd(10, 22) * rollU); wv.applyAxisAngle(V(0, 1, 0), plane.rotation.y); spawn(wp, wv, 1.5, 2, 12, .26, 0xd3dbe8); } });
   }
   prevIc = ic; stepPuffs(dt);
   beaconMat.color.setRGB(...(Math.sin(t * 6) > .6 ? [5, .2, .2] : [.3, .02, .02]));
