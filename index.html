@@ -50,15 +50,13 @@ a{color:inherit}
 .hd{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
 .hd.solid{background:rgba(4,6,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;min-height:76px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;min-height:44px;font:italic 800 23px/1 var(--head);letter-spacing:-.01em;text-decoration:none;color:#F2F4F8;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.brand b{font-weight:800;color:var(--blue);text-shadow:0 0 18px rgba(47,139,255,.55)}
 .nav{display:flex;flex-wrap:wrap;gap:0 30px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;font:600 13px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#C9D0DE;position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--blue);box-shadow:0 0 10px var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
 .tools{display:flex;align-items:center;gap:14px}
 .langs{display:flex}
-.lang-b{width:44px;height:44px;border:0;background:none;color:var(--dim);font:600 12px/1 var(--head);letter-spacing:.12em;cursor:pointer}
+.lang-b{width:44px;height:44px;padding-inline:0;border:0;background:none;color:var(--dim);font:600 12px/1 var(--head);letter-spacing:.12em;white-space:nowrap;cursor:pointer}
 .lang-b.is-on{color:#fff;text-shadow:0 0 12px var(--blue)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border:0;border-radius:3px;cursor:pointer;
   font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#fff;
@@ -68,11 +66,11 @@ a{color:inherit}
 .ghost{display:inline-flex;align-items:center;min-height:48px;font:600 15px/1 var(--body);color:#DCE3F0;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:7px;text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (max-width:960px){.hd{position:sticky;top:0;background:rgba(4,6,11,.92);border-color:var(--line)}.cue{display:none}.nav{order:3;width:100%;justify-content:space-between;gap:0 14px}.hd .wrap{padding-top:6px;padding-bottom:6px}}
-@media (max-width:560px){.hd .wrap{gap:0 10px}.brand{font-size:20px}.lang-b{width:38px}.nav a{font-size:11px;letter-spacing:.04em}.tools .btn{display:none}}
+@media (max-width:560px){.hd .wrap{gap:0 10px}.lang-b{width:38px}.nav a{font-size:11px;letter-spacing:.04em}}
 </style>
 <header class="hd" id="hd">
 <div class="wrap">
-<a class="brand" href="#top" aria-label="Concept Car Services Ltd. – Startseite"><svg class="brand-car" viewBox="0 -262 1012 300" aria-hidden="true"><path fill="#EEF0F3" d="M 30,-48 L 12,-62 C 4,-90 6,-128 22,-156 L 72,-170 L 94,-163 C 190,-192 300,-238 400,-250 C 470,-258 540,-252 592,-226 C 632,-206 662,-192 702,-186 C 800,-172 900,-156 965,-134 C 990,-126 1002,-108 1000,-86 L 992,-52 L 940,-42 L 842.6,-42 A 88 88 0 0 0 677.4,-42 L 282.6,-42 A 88 88 0 0 0 117.4,-42 Z"/><path fill="#0B0C0F" d="M 300,-190 C 360,-222 440,-236 520,-228 C 560,-222 585,-210 600,-196 L 560,-186 Z" opacity=".55"/><circle cx="200" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/><circle cx="760" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/></svg><span class="bw"><span class="b1">Concept Car</span><span class="b2">Services</span></span></a>
+<a class="brand" href="#top" aria-label="Concept Car Services Ltd. – Startseite"><img class="brand-logo" src="assets/concept-car-services-brand.png" width="1490" height="302" alt="" decoding="async"></a>
 <div class="tools">
 <div class="langs" role="group" aria-label="Sprache / Language / Език / 语言">
 <button type="button" class="lang-b is-on" aria-pressed="true" data-lang="de">DE</button>
@@ -383,8 +381,8 @@ dd{margin:0;font-size:16px;text-align:right}
 .ft{position:relative;border-top:1px solid var(--line);background:rgba(2,3,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ft::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 12px var(--blue)}
 .ft .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px;padding:56px 0 0}
-.ft .brand{font-size:30px}
-.ft .loc{font-size:14px;color:var(--mut);margin-top:6px}
+.ft .loc{display:block;font-size:12px;letter-spacing:.13em;color:var(--mut);margin-top:6px}
+.ft .loc::before{display:inline-block;margin-inline-end:8px;vertical-align:middle}
 .ft .ct{font-size:14px;line-height:1.7;color:var(--mut)}
 .ft .ct a{text-decoration:none}
 .ft .ct .privacy-link{text-decoration:underline;text-underline-offset:3px}
@@ -399,7 +397,7 @@ dd{margin:0;font-size:16px;text-align:right}
 <footer class="ft">
 <div class="wrap">
 <div class="top">
-<div><a class="brand" href="#top" aria-label="Concept Car Services Ltd."><svg class="brand-car" viewBox="0 -262 1012 300" aria-hidden="true"><path fill="#EEF0F3" d="M 30,-48 L 12,-62 C 4,-90 6,-128 22,-156 L 72,-170 L 94,-163 C 190,-192 300,-238 400,-250 C 470,-258 540,-252 592,-226 C 632,-206 662,-192 702,-186 C 800,-172 900,-156 965,-134 C 990,-126 1002,-108 1000,-86 L 992,-52 L 940,-42 L 842.6,-42 A 88 88 0 0 0 677.4,-42 L 282.6,-42 A 88 88 0 0 0 117.4,-42 Z"/><path fill="#0B0C0F" d="M 300,-190 C 360,-222 440,-236 520,-228 C 560,-222 585,-210 600,-196 L 560,-186 Z" opacity=".55"/><circle cx="200" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/><circle cx="760" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/></svg><span class="bw"><span class="b1">Concept Car</span><span class="b2">Services</span></span></a><div class="loc">Concept Car Services Ltd. · <span class="l-de">Stara Zagora, Bulgarien</span><span class="l-en" lang="en">Stara Zagora, Bulgaria</span><span class="l-bg" lang="bg">Стара Загора, България</span><span class="l-zh" lang="zh-Hans">保加利亚旧扎戈拉</span></div></div>
+<div><a class="brand" href="#top" aria-label="Concept Car Services Ltd."><img class="brand-logo" src="assets/concept-car-services-brand.png" width="1490" height="302" alt="" decoding="async"></a><div class="loc">Concept Car Services Ltd. · <span class="l-de">Stara Zagora, Bulgarien</span><span class="l-en" lang="en">Stara Zagora, Bulgaria</span><span class="l-bg" lang="bg">Стара Загора, България</span><span class="l-zh" lang="zh-Hans">保加利亚旧扎戈拉</span></div></div>
 <div class="ct"><a href="mailto:info@conceptcarservices.com">info@conceptcarservices.com</a><br><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span><br><a class="privacy-link" href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a></div>
 </div>
 <div class="bot">
@@ -551,8 +549,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* header */
 .hd.solid{background:rgba(0,0,0,.55);border-color:var(--line)}
 .hd .wrap{min-height:84px}
-.brand{font:400 12px/1 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:#fff;text-shadow:none}
-.brand b{font-weight:400;color:inherit;text-shadow:none;margin:0 .55em}
 .nav{gap:0 34px}.nav a{font:400 10px/1 var(--mono);letter-spacing:.2em;color:#AEB4BF}
 .nav a::after{bottom:12px;height:1px;background:#fff;box-shadow:none}
 .lang-b{font:400 10px/1 var(--mono);letter-spacing:.16em;color:#5E6573}.lang-b.is-on{color:#fff;text-shadow:none}
@@ -617,8 +613,7 @@ h2{font:200 clamp(34px,4vw,60px)/1.08 var(--head);letter-spacing:-.03em}
 dd a{border-bottom:1px solid rgba(255,255,255,.25)}dd a:hover{color:#fff}
 .ft{background:rgba(0,0,0,.7)}
 .ft::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);box-shadow:none}
-.ft .brand{font-size:13px}
-@media (max-width:760px){.hero{padding-bottom:70px}.hero h1{font-size:clamp(38px,11vw,56px)}.brand{font-size:10.5px;letter-spacing:.24em}.brand b{margin:0 .4em}}
+@media (max-width:760px){.hero{padding-bottom:70px}.hero h1{font-size:clamp(38px,11vw,56px)}}
 </style>
 <style id="mega">
 /* MEGA-PREMIUM LAYER: German-automotive editorial. Black stage + paper-white spec sections, one electric-blue accent, Inter Tight + Michroma, precise hairlines */
@@ -683,7 +678,6 @@ h2 .hl,.sec h2 .hl{font-weight:700;color:inherit}
 .track i{background:var(--acc)}
 .val::before{background:var(--acc)}
 .card .sub{color:var(--acc)}
-.ft .brand b,.brand b{color:inherit}
 </style>
 <script>
 {
@@ -758,15 +752,14 @@ body{font-weight:400}
 .stat p{color:#3E444F;font-size:16px}
 </style>
 <style id="logo">
-/* LOGO: dark-background version of the brand mark */
-.brand{display:inline-flex;align-items:center;gap:12px;font:inherit;letter-spacing:0;text-transform:none;text-shadow:none}
-.brand-car{width:64px;height:auto;flex:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
-.bw{display:flex;flex-direction:column;gap:6px;line-height:1}
-.b1{font:700 16px/1 'Inter Tight','Hanken Grotesk',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.9)}
-.b2{display:flex;align-items:center;gap:8px;font:400 9.5px/1 var(--mono);letter-spacing:.52em;text-transform:uppercase;color:#4C8DFF;text-shadow:0 0 14px rgba(76,141,255,.45)}
-.b2::before{content:"";width:16px;height:2px;background:currentColor;flex:none}
-.ft .brand-car{width:84px}.ft .b1{font-size:20px}.ft .b2{font-size:11px}
-@media (max-width:560px){.brand{gap:9px}.brand-car{width:48px}.b1{font-size:13px;letter-spacing:.12em}.b2{font-size:8.5px;letter-spacing:.4em}.b2::before{width:10px}}
+.brand{display:inline-flex;align-items:center;min-height:44px;max-width:100%;text-decoration:none}
+.brand-logo{
+  display:block;width:clamp(215px,24vw,292px);max-width:100%;height:auto;mix-blend-mode:screen;
+  mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(180deg,transparent,#000 12% 87%,transparent);
+  mask-composite:intersect
+}
+.ft .brand-logo{width:clamp(220px,29vw,320px)}
+@media (max-width:760px){.hd .brand-logo{width:clamp(124px,36vw,214px)}}
 </style>
 <style id="contact-layout">
 .contact{
@@ -872,7 +865,6 @@ body{font-weight:400}
 <style id="navigation">
 .hd .wrap{position:relative;min-height:80px}
 .tools{gap:18px}
-.b1{white-space:nowrap}
 .menu-b{display:none}
 @media (min-width:761px){
   html{scroll-padding-top:128px}
@@ -884,6 +876,7 @@ body{font-weight:400}
 }
 @media (max-width:760px){
   .hd .wrap{flex-wrap:nowrap;padding-block:0}
+  .hd .tools{flex:none}
   .menu-b{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 4px 0 14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;font:400 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;transition:border-color .3s,background .3s}
   .menu-b:hover,.hd.open .menu-b{border-color:#fff;background:rgba(255,255,255,.08)}
   .menu-b i{position:relative;width:34px;height:34px}
@@ -902,7 +895,10 @@ body{font-weight:400}
   .hd .nav .mn{font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.2em;color:var(--acc)}
 }
 @media (max-width:560px){.menu-b{padding-left:4px}.menu-b>span[class]{display:none!important}.lang-b{width:32px}.hd .nav{right:20px;left:20px;width:auto}.tools{gap:6px}}
-@media (max-width:390px){.hd .wrap{padding-inline:16px;gap:8px}.hd .brand-car{display:none}.lang-b{width:28px}}
+@media (min-width:561px) and (max-width:680px){.hd .wrap{gap:8px}.hd .tools{gap:8px}.hd .lang-b{width:36px}.hd .btn.sm{padding-inline:10px}}
+@media (max-width:640px){.hd .tools .btn{display:none}}
+@media (max-width:390px){.hd .wrap{padding-inline:16px;gap:8px}.lang-b{width:28px}}
+@media (max-width:360px){.hd .wrap{padding-inline:10px;gap:6px}}
 </style>
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
 <div class="chap" id="chap" aria-hidden="true"><b id="chapN">01</b><span id="chapT"></span></div>

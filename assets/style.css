@@ -152,3 +152,5 @@ html{scroll-behavior:auto}
 [hidden]{display:none!important}
 .ccs a[href^="mailto:"],.ccs a[href^="tel:"]{color:inherit;text-decoration:none;border-bottom:1px solid rgba(229,228,226,.25)}
 .ccs a[href^="mailto:"]:hover,.ccs a[href^="tel:"]:hover{color:#FFFFFF;border-bottom-color:var(--acc)}
+
+.legal-top .brand-logo{display:block;width:clamp(172px,32vw,232px);max-width:100%;height:auto;mix-blend-mode:screen}
