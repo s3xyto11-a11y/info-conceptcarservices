@@ -351,7 +351,12 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 <div><label for="f-name"><span class="l-de">Name</span><span class="l-en" lang="en">Name</span><span class="l-bg" lang="bg">Име</span><span class="l-zh" lang="zh-Hans">姓名</span></label><input class="field" id="f-name" name="name" type="text" autocomplete="name"></div>
 <div><label for="f-firma"><span class="l-de">Unternehmen</span><span class="l-en" lang="en">Company</span><span class="l-bg" lang="bg">Компания</span><span class="l-zh" lang="zh-Hans">公司</span></label><input class="field" id="f-firma" name="firma" type="text" autocomplete="organization"></div>
 </div>
-<div class="row2"><div><label for="f-mail"><span class="l-de">E-Mail</span><span class="l-en" lang="en">Email</span><span class="l-bg" lang="bg">Имейл</span><span class="l-zh" lang="zh-Hans">电子邮箱</span><span class="req" aria-hidden="true">*</span></label><input class="field" id="f-mail" name="email" type="email" autocomplete="email" required aria-required="true"></div><div><label for="f-tel"><span class="l-de">Telefon</span><span class="l-en" lang="en">Phone</span><span class="l-bg" lang="bg">Телефон</span><span class="l-zh" lang="zh-Hans">电话</span></label><input class="field" id="f-tel" name="telefon" type="tel" autocomplete="tel"></div></div>
+<div class="row2"><div><label for="f-mail"><span class="l-de">E-Mail</span><span class="l-en" lang="en">Email</span><span class="l-bg" lang="bg">Имейл</span><span class="l-zh" lang="zh-Hans">电子邮箱</span><span class="req" aria-hidden="true">*</span></label><input class="field" id="f-mail" name="email" type="email" autocomplete="email" required aria-required="true"></div><div><label for="f-tel"><span class="l-de">Telefon</span><span class="l-en" lang="en">Phone</span><span class="l-bg" lang="bg">Телефон</span><span class="l-zh" lang="zh-Hans">电话</span></label><input class="field" id="f-tel" name="telefon" type="tel" autocomplete="tel" aria-describedby="f-tel-error">
+<p id="f-tel-error" class="form-error" role="alert" hidden><span class="l-de">Geben Sie eine Telefonnummer für den Rückruf ein.</span><span class="l-en" lang="en">Enter a phone number for the callback.</span><span class="l-bg" lang="bg">Въведете телефон за обратното обаждане.</span><span class="l-zh" lang="zh-Hans">请输入回电号码。</span></p></div></div>
+<div class="check-row">
+<input id="f-callback" name="callback" type="checkbox">
+<label for="f-callback"><span class="l-de">Ich wünsche einen Rückruf (optional)</span><span class="l-en" lang="en">Request a callback (optional)</span><span class="l-bg" lang="bg">Желая обратно обаждане (по избор)</span><span class="l-zh" lang="zh-Hans">请给我回电（选填）</span></label>
+</div>
 <div role="group" aria-labelledby="f-art-l">
 <div class="flab" id="f-art-l"><span class="l-de">Art des Einsatzes</span><span class="l-en" lang="en">Type of assignment</span><span class="l-bg" lang="bg">Вид услуга</span><span class="l-zh" lang="zh-Hans">服务类型</span></div>
 <div class="chips">
@@ -364,9 +369,17 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 </div>
 <div class="row2"><div><label for="f-ort"><span class="l-de">Ort</span><span class="l-en" lang="en">Location</span><span class="l-bg" lang="bg">Място</span><span class="l-zh" lang="zh-Hans">地点</span></label><input class="field" id="f-ort" name="ort" type="text"></div><div><label for="f-zeit"><span class="l-de">Zeitraum</span><span class="l-en" lang="en">Dates</span><span class="l-bg" lang="bg">Период</span><span class="l-zh" lang="zh-Hans">日期</span></label><input class="field" id="f-zeit" name="zeitraum" type="text"></div></div>
 <div><label for="f-text"><span class="l-de">Nachricht</span><span class="l-en" lang="en">Message</span><span class="l-bg" lang="bg">Съобщение</span><span class="l-zh" lang="zh-Hans">留言</span></label><textarea class="field" id="f-text" name="nachricht" rows="4"></textarea></div>
+<div class="check-row">
+<input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="f-privacy-error">
+<div>
+<label for="f-privacy"><span class="l-de">Ich habe zur Kenntnis genommen, wie meine Daten für diese Anfrage verarbeitet werden.</span><span class="l-en" lang="en">I understand how my data is processed for this enquiry.</span><span class="l-bg" lang="bg">Запознах се с начина, по който се обработват данните ми за това запитване.</span><span class="l-zh" lang="zh-Hans">我已了解提交此咨询后个人数据的处理方式。</span><span class="req" aria-hidden="true">*</span></label>
+<a href="datenschutz.html"><span class="l-de">Datenschutzerklärung</span><span class="l-en" lang="en">Privacy policy</span><span class="l-bg" lang="bg">Политика за поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a>
+<p id="f-privacy-error" class="form-error" role="alert" hidden><span class="l-de">Bitte bestätigen Sie den Datenschutzhinweis.</span><span class="l-en" lang="en">Please acknowledge the privacy notice.</span><span class="l-bg" lang="bg">Моля, потвърдете, че сте се запознали с политиката.</span><span class="l-zh" lang="zh-Hans">请确认您已阅读隐私政策。</span></p>
+</div>
+</div>
 <div class="send">
 <button type="submit" class="btn"><span class="l-de">Anfrage senden</span><span class="l-en" lang="en">Send enquiry</span><span class="l-bg" lang="bg">Изпратете запитване</span><span class="l-zh" lang="zh-Hans">发送咨询</span></button>
-<p><span class="req" aria-hidden="true">*</span> <span class="l-de">Pflichtfeld.</span><span class="l-en" lang="en">Required.</span><span class="l-bg" lang="bg">Задължително поле.</span><span class="l-zh" lang="zh-Hans">必填项。</span><br><span class="l-de">Öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an info@conceptcarservices.com.</span><span class="l-en" lang="en">Opens your email app with a pre-filled message to info@conceptcarservices.com.</span><span class="l-bg" lang="bg">Отваря имейл приложението ви с подготвено съобщение до info@conceptcarservices.com.</span><span class="l-zh" lang="zh-Hans">打开您的电子邮件应用，并预填发往 info@conceptcarservices.com 的邮件。</span><br><a href="datenschutz.html"><span class="l-de">Datenschutzerklärung</span><span class="l-en" lang="en">Privacy policy</span><span class="l-bg" lang="bg">Политика за поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a></p>
+<p><span class="req" aria-hidden="true">*</span> <span class="l-de">Pflichtfeld.</span><span class="l-en" lang="en">Required.</span><span class="l-bg" lang="bg">Задължително поле.</span><span class="l-zh" lang="zh-Hans">必填项。</span><br><span class="l-de">Öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an info@conceptcarservices.com.</span><span class="l-en" lang="en">Opens your email app with a pre-filled message to info@conceptcarservices.com.</span><span class="l-bg" lang="bg">Отваря имейл приложението ви с подготвено съобщение до info@conceptcarservices.com.</span><span class="l-zh" lang="zh-Hans">打开您的电子邮件应用，并预填发往 info@conceptcarservices.com 的邮件。</span></p>
 </div>
 </form>
 </div>
@@ -496,22 +509,53 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
   // ---------- form ----------
   const form = document.getElementById('anfrage'), fw = document.getElementById('form-wrap'), sw = document.getElementById('sent-wrap');
   const chips = form.querySelectorAll('.chip');
+  const { email, telefon: phone, callback, privacy } = form.elements;
+  const phoneError = document.getElementById('f-tel-error');
+  const privacyError = document.getElementById('f-privacy-error');
+  const showError = (field, invalid, message) => {
+    field.classList.toggle('err', invalid);
+    field.setAttribute('aria-invalid', invalid);
+    if (message) message.hidden = !invalid;
+  };
+  const syncCallback = () => {
+    phone.required = callback.checked;
+    if (!phone.required) showError(phone, false, phoneError);
+  };
+  syncCallback();
   chips.forEach(c => c.addEventListener('click', () => chips.forEach(x => { const on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); })));
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const mail = form.elements.email;
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim());
-    mail.classList.toggle('err', !ok); mail.setAttribute('aria-invalid', !ok);
-    if (!ok) { mail.focus(); return; }
+    const invalidEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    const missingPhone = callback.checked && !phone.value.trim();
+    const missingPrivacy = !privacy.checked;
+    showError(email, invalidEmail);
+    showError(phone, missingPhone, phoneError);
+    showError(privacy, missingPrivacy, privacyError);
+    const firstInvalid = form.querySelector('[aria-invalid="true"]');
+    if (firstInvalid) { firstInvalid.focus(); return; }
     const topic = txt(form.querySelector('.chip.is-on'));
     const subj = { de: 'Anfrage', en: 'Enquiry', bg: 'Запитване', zh: '服务咨询' }[lang] + ': ' + topic;
     const lines = ['f-name', 'f-firma', 'f-mail', 'f-tel', 'f-ort', 'f-zeit'].map(id => txt(form.querySelector(`label[for=${id}]`)) + ': ' + document.getElementById(id).value.trim());
+    if (callback.checked) {
+      lines.push({ de: 'Bitte um Rückruf.', en: 'Please call me back.', bg: 'Моля да ми се обадите обратно.', zh: '请给我回电。' }[lang]);
+    }
     lines.push(txt(document.getElementById('f-art-l')) + ': ' + topic, '', document.getElementById('f-text').value.trim());
     location.href = 'mailto:info@conceptcarservices.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
     fw.hidden = true; sw.hidden = false;
   });
-  form.elements.email.addEventListener('input', e => e.target.classList.remove('err'));
-  sw.querySelector('[data-reset]').addEventListener('click', () => { form.reset(); sw.hidden = true; fw.hidden = false; chips.forEach((x, i) => { x.classList.toggle('is-on', !i); x.setAttribute('aria-pressed', !i); }); });
+  email.addEventListener('input', () => showError(email, false));
+  phone.addEventListener('input', () => showError(phone, false, phoneError));
+  callback.addEventListener('change', syncCallback);
+  privacy.addEventListener('change', () => showError(privacy, false, privacyError));
+  sw.querySelector('[data-reset]').addEventListener('click', () => {
+    form.reset();
+    syncCallback();
+    showError(email, false);
+    showError(privacy, false, privacyError);
+    sw.hidden = true;
+    fw.hidden = false;
+    chips.forEach((x, i) => { x.classList.toggle('is-on', !i); x.setAttribute('aria-pressed', !i); });
+  });
 }
 </script>
 
@@ -787,6 +831,12 @@ body{font-weight:400}
 .contact .formbox::before{display:block;left:0;right:auto;width:64px;height:2px;background:var(--acc);box-shadow:none}
 .contact form{gap:24px}
 .contact .row2{gap:24px 20px}
+.contact .check-row{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;color:#C7CCD5}
+.contact .check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
+.contact .check-row input[aria-invalid="true"]{outline:2px solid #FF5A5A;outline-offset:2px}
+.contact .check-row label{margin:0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer}
+.contact .check-row a{color:#A8C6FF;text-underline-offset:3px}
+.contact .form-error{margin:6px 0 0;color:#FF9A9A;font-size:13px}
 .contact label,.contact .flab{color:#AEB4BF;font-size:11px}
 .req{color:#FF5A5A;margin-left:4px}
 .contact .field{height:52px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:2px;background:rgba(255,255,255,.035);color:#fff}
