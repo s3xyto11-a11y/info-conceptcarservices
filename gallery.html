@@ -14,8 +14,8 @@
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#151f35,transparent 58vh),#090c13;color:#eef0f3;font:16px/1.5 var(--body)}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid #a1bbff;outline-offset:3px}
-.l-de,.l-en,.l-bg{display:none}
-[lang="de"] .l-de,[lang="en"] .l-en,[lang="bg"] .l-bg{display:inline}
+.l-de,.l-en,.l-bg,.l-zh{display:none}
+html[lang="de"] .l-de,html[lang="en"] .l-en,html[lang="bg"] .l-bg,html[lang="zh-Hans"] .l-zh{display:inline}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
 .gallery-header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.9);border-bottom:1px solid rgba(255,255,255,.14)}
@@ -48,37 +48,38 @@ body:has(.photo-viewer[open]){overflow:hidden}
 <body>
 <header class="gallery-header">
   <div class="wrap">
-    <a class="gallery-home" href="index.html"><span aria-hidden="true">←</span><span class="l-de">Startseite</span><span class="l-en">Home</span><span class="l-bg">Начало</span></a>
-    <div class="gallery-languages" role="group" aria-label="Sprache / Language / Език">
+    <a class="gallery-home" href="index.html"><span aria-hidden="true">←</span><span class="l-de">Startseite</span><span class="l-en">Home</span><span class="l-bg">Начало</span><span class="l-zh" lang="zh-Hans">首页</span></a>
+    <div class="gallery-languages" role="group" aria-label="Sprache / Language / Език / 语言">
       <button type="button" aria-pressed="true" data-lang="de">DE</button>
       <button type="button" aria-pressed="false" data-lang="en">EN</button>
       <button type="button" aria-pressed="false" data-lang="bg">BG</button>
+      <button type="button" aria-pressed="false" data-lang="zh" lang="zh-Hans" aria-label="简体中文">中文</button>
     </div>
   </div>
 </header>
 <main class="wrap gallery-main">
-<h1><span class="l-de">Galerie</span><span class="l-en">Gallery</span><span class="l-bg">Галерия</span></h1>
+<h1><span class="l-de">Galerie</span><span class="l-en">Gallery</span><span class="l-bg">Галерия</span><span class="l-zh" lang="zh-Hans">图库</span></h1>
 <div class="photo-grid" id="gallery-photos">
-<a href="assets/gallery/img_0959.jpg"><img src="assets/gallery/img_0959-thumb.jpg" loading="lazy" decoding="async" alt="Farbig gestalteter BMW auf einer Automesse" data-de="Farbig gestalteter BMW auf einer Automesse" data-en="Colourfully painted BMW at a motor show" data-bg="Цветен BMW на автомобилно изложение"></a>
-<a href="assets/gallery/img_6341.jpg"><img src="assets/gallery/img_6341-thumb.jpg" loading="lazy" decoding="async" alt="Frachtflugzeug mit geöffneter Bugklappe" data-de="Frachtflugzeug mit geöffneter Bugklappe" data-en="Cargo aircraft with its nose door open" data-bg="Товарен самолет с отворена предна товарна врата"></a>
-<a href="assets/gallery/img_0151.jpg"><img src="assets/gallery/img_0151-thumb.jpg" loading="lazy" decoding="async" alt="Weißer Sportwagen auf einem Autotransporter" data-de="Weißer Sportwagen auf einem Autotransporter" data-en="White sports car on a flatbed transporter" data-bg="Бял спортен автомобил върху транспортна платформа"></a>
-<a href="assets/gallery/img_0153.jpg"><img src="assets/gallery/img_0153-thumb.jpg" loading="lazy" decoding="async" alt="Teilweise abgedecktes Auto im Transporter" data-de="Teilweise abgedecktes Auto im Transporter" data-en="Partially covered car inside a transporter" data-bg="Частично покрит автомобил в транспортьор"></a>
-<a href="assets/gallery/img_6343.jpg"><img src="assets/gallery/img_6343-thumb.jpg" loading="lazy" decoding="async" alt="Rennwagen mit Heckflügel im Transporter" data-de="Rennwagen mit Heckflügel im Transporter" data-en="Race car with a rear wing inside a transporter" data-bg="Състезателен автомобил със заден спойлер в транспортьор"></a>
-<a href="assets/gallery/img_2859.jpg"><img src="assets/gallery/img_2859-thumb.jpg" loading="lazy" decoding="async" alt="Team bei der Arbeit an einer großen Transportkiste" data-de="Team bei der Arbeit an einer großen Transportkiste" data-en="Crew working around a large shipping crate" data-bg="Екип работи около голям транспортен сандък"></a>
-<a href="assets/gallery/img_8042.jpg"><img src="assets/gallery/img_8042-thumb.jpg" loading="lazy" decoding="async" alt="Geschlossene Transportkiste aus Holz" data-de="Geschlossene Transportkiste aus Holz" data-en="Closed wooden shipping crate" data-bg="Затворен дървен транспортен сандък"></a>
-<a href="assets/gallery/img_8043.jpg"><img src="assets/gallery/img_8043-thumb.jpg" loading="lazy" decoding="async" alt="Geöffnete Holzkiste am Einsatzort" data-de="Geöffnete Holzkiste am Einsatzort" data-en="Open wooden crate at the venue" data-bg="Отворен дървен сандък на мястото на събитието"></a>
-<a href="assets/gallery/img_6342.jpg"><img src="assets/gallery/img_6342-thumb.jpg" loading="lazy" decoding="async" alt="Gelber Autotransporter mit abgedecktem Fahrzeug" data-de="Gelber Autotransporter mit abgedecktem Fahrzeug" data-en="Yellow flatbed transporter carrying a covered vehicle" data-bg="Жълта платформа превозва покрит автомобил"></a>
-<a href="assets/gallery/img_9241.jpg"><img src="assets/gallery/img_9241-thumb.jpg" loading="lazy" decoding="async" alt="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-de="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-en="Compact car on a brightly lit street at night" data-bg="Компактен автомобил на осветена улица през нощта"></a>
+<a href="assets/gallery/img_0959.jpg"><img src="assets/gallery/img_0959-thumb.jpg" loading="lazy" decoding="async" alt="Farbig gestalteter BMW auf einer Automesse" data-de="Farbig gestalteter BMW auf einer Automesse" data-en="Colourfully painted BMW at a motor show" data-bg="Цветен BMW на автомобилно изложение" data-zh="车展上的彩绘宝马"></a>
+<a href="assets/gallery/img_6341.jpg"><img src="assets/gallery/img_6341-thumb.jpg" loading="lazy" decoding="async" alt="Frachtflugzeug mit geöffneter Bugklappe" data-de="Frachtflugzeug mit geöffneter Bugklappe" data-en="Cargo aircraft with its nose door open" data-bg="Товарен самолет с отворена предна товарна врата" data-zh="前部货舱门开启的货机"></a>
+<a href="assets/gallery/img_0151.jpg"><img src="assets/gallery/img_0151-thumb.jpg" loading="lazy" decoding="async" alt="Weißer Sportwagen auf einem Autotransporter" data-de="Weißer Sportwagen auf einem Autotransporter" data-en="White sports car on a flatbed transporter" data-bg="Бял спортен автомобил върху транспортна платформа" data-zh="平板运输车上的白色跑车"></a>
+<a href="assets/gallery/img_0153.jpg"><img src="assets/gallery/img_0153-thumb.jpg" loading="lazy" decoding="async" alt="Teilweise abgedecktes Auto im Transporter" data-de="Teilweise abgedecktes Auto im Transporter" data-en="Partially covered car inside a transporter" data-bg="Частично покрит автомобил в транспортьор" data-zh="运输车内部分遮盖的汽车"></a>
+<a href="assets/gallery/img_6343.jpg"><img src="assets/gallery/img_6343-thumb.jpg" loading="lazy" decoding="async" alt="Rennwagen mit Heckflügel im Transporter" data-de="Rennwagen mit Heckflügel im Transporter" data-en="Race car with a rear wing inside a transporter" data-bg="Състезателен автомобил със заден спойлер в транспортьор" data-zh="运输车内带尾翼的赛车"></a>
+<a href="assets/gallery/img_2859.jpg"><img src="assets/gallery/img_2859-thumb.jpg" loading="lazy" decoding="async" alt="Team bei der Arbeit an einer großen Transportkiste" data-de="Team bei der Arbeit an einer großen Transportkiste" data-en="Crew working around a large shipping crate" data-bg="Екип работи около голям транспортен сандък" data-zh="团队在大型运输箱旁作业"></a>
+<a href="assets/gallery/img_8042.jpg"><img src="assets/gallery/img_8042-thumb.jpg" loading="lazy" decoding="async" alt="Geschlossene Transportkiste aus Holz" data-de="Geschlossene Transportkiste aus Holz" data-en="Closed wooden shipping crate" data-bg="Затворен дървен транспортен сандък" data-zh="封闭的木制运输箱"></a>
+<a href="assets/gallery/img_8043.jpg"><img src="assets/gallery/img_8043-thumb.jpg" loading="lazy" decoding="async" alt="Geöffnete Holzkiste am Einsatzort" data-de="Geöffnete Holzkiste am Einsatzort" data-en="Open wooden crate at the venue" data-bg="Отворен дървен сандък на мястото на събитието" data-zh="活动现场打开的木制运输箱"></a>
+<a href="assets/gallery/img_6342.jpg"><img src="assets/gallery/img_6342-thumb.jpg" loading="lazy" decoding="async" alt="Gelber Autotransporter mit abgedecktem Fahrzeug" data-de="Gelber Autotransporter mit abgedecktem Fahrzeug" data-en="Yellow flatbed transporter carrying a covered vehicle" data-bg="Жълта платформа превозва покрит автомобил" data-zh="载有一辆遮盖车辆的黄色平板运输车"></a>
+<a href="assets/gallery/img_9241.jpg"><img src="assets/gallery/img_9241-thumb.jpg" loading="lazy" decoding="async" alt="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-de="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-en="Compact car on a brightly lit street at night" data-bg="Компактен автомобил на осветена улица през нощта" data-zh="夜间灯光明亮的街道上的小型汽车"></a>
 </div>
 <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-caption">
 <div class="photo-viewer-header">
-<button type="button" data-close autofocus><span aria-hidden="true">×</span><span class="sr"><span class="l-de">Schließen</span><span class="l-en">Close</span><span class="l-bg">Затвори</span></span></button>
+<button type="button" data-close autofocus><span aria-hidden="true">×</span><span class="sr"><span class="l-de">Schließen</span><span class="l-en">Close</span><span class="l-bg">Затвори</span><span class="l-zh" lang="zh-Hans">关闭</span></span></button>
 </div>
 <img alt="">
 <div class="photo-viewer-footer">
-<button type="button" data-previous><span aria-hidden="true">←</span><span class="sr"><span class="l-de">Vorheriges Foto</span><span class="l-en">Previous photo</span><span class="l-bg">Предишна снимка</span></span></button>
+<button type="button" data-previous><span aria-hidden="true">←</span><span class="sr"><span class="l-de">Vorheriges Foto</span><span class="l-en">Previous photo</span><span class="l-bg">Предишна снимка</span><span class="l-zh" lang="zh-Hans">上一张照片</span></span></button>
 <p id="photo-caption" aria-live="polite"></p>
-<button type="button" data-next><span aria-hidden="true">→</span><span class="sr"><span class="l-de">Nächstes Foto</span><span class="l-en">Next photo</span><span class="l-bg">Следваща снимка</span></span></button>
+<button type="button" data-next><span aria-hidden="true">→</span><span class="sr"><span class="l-de">Nächstes Foto</span><span class="l-en">Next photo</span><span class="l-bg">Следваща снимка</span><span class="l-zh" lang="zh-Hans">下一张照片</span></span></button>
 </div>
 </dialog>
 </main>
@@ -114,15 +115,16 @@ body:has(.photo-viewer[open]){overflow:hidden}
     showPhoto(photoIndex + (e.key === 'ArrowLeft' ? -1 : 1));
   });
 
-  const titles = { de: 'Galerie', en: 'Gallery', bg: 'Галерия' };
+  const titles = { de: 'Galerie', en: 'Gallery', bg: 'Галерия', zh: '图库' };
   const homeLink = document.querySelector('.gallery-home');
   const languageButtons = document.querySelectorAll('[data-lang]');
   const setLang = lang => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     document.title = titles[lang] + ' – Concept Car Services';
     homeLink.href = 'index.html?lang=' + lang;
     languageButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
     photos.forEach(photo => { const image = photo.querySelector('img'); image.alt = image.dataset[lang]; });
+    if (photoViewer.open) showPhoto(photoIndex);
     try { localStorage.setItem('ccs-lang', lang); } catch (e) {}
   };
   let saved; try { saved = localStorage.getItem('ccs-lang'); } catch (e) {}

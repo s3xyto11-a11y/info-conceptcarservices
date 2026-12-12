@@ -5,16 +5,25 @@
   var root = document.getElementById('top');
   var lang = 'de';
   var topic = 'shooting';
+  var langs = ['de', 'en', 'bg', 'zh'];
+  var defaultTitle = document.title;
+  var homeLinks = document.querySelectorAll('a[href="index.html"]');
 
-  /* ---- Sprache DE / EN / BG ---- */
+  /* ---- Sprache ---- */
   function setLang(next) {
-    lang = ['de', 'en', 'bg'].indexOf(next) !== -1 ? next : 'de';
+    lang = next;
     if (root) {
-      root.classList.toggle('is-en', lang === 'en');
-      root.classList.toggle('is-de', lang === 'de');
-      root.classList.toggle('is-bg', lang === 'bg');
+      langs.forEach(function (language) { root.classList.toggle('is-' + language, lang === language); });
     }
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    var titleZh = document.querySelector('h1 .l-zh');
+    document.title = lang === 'zh' && titleZh ? titleZh.textContent + ' – Concept Car Services Ltd.' : defaultTitle;
+    homeLinks.forEach(function (link) {
+      link.href = 'index.html?lang=' + lang;
+      if (link.hasAttribute('aria-label')) {
+        link.setAttribute('aria-label', lang === 'zh' ? 'Concept Car Services – 首页' : 'Concept Car Services – Startseite');
+      }
+    });
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-on', on);
@@ -23,13 +32,18 @@
     try { localStorage.setItem('ccs-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('[data-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang);
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(null, '', url); } catch (e) {}
+    });
   });
   var saved = null;
   try { saved = localStorage.getItem('ccs-lang'); } catch (e) {}
-  var fromUrl = /[?&]lang=(de|en|bg)\b/.exec(location.search);
+  var fromUrl = new URLSearchParams(location.search).get('lang');
   var browserLang = (navigator.language || 'de').slice(0, 2);
-  setLang(fromUrl ? fromUrl[1] : (saved || (browserLang === 'de' || browserLang === 'bg' ? browserLang : 'en')));
+  setLang([fromUrl, saved, browserLang].find(function (language) { return langs.includes(language); }) || 'en');
 
   /* ---- Logo-Animation erneut abspielen ---- */
   document.querySelectorAll('[data-replay]').forEach(function (el) {

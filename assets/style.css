@@ -12,10 +12,12 @@ html{background:#0A0A0D;scroll-behavior:smooth}
 body{margin:0;background:#0A0A0D;-webkit-font-smoothing:antialiased}
 a{color:#E5E4E2}
 a:hover{color:#FFFFFF}
-.l-en,.l-bg{display:none}
+.l-en,.l-bg,.l-zh{display:none}
 .is-en .l-en{display:inline}
 .is-en .l-de{display:none}
 .is-bg .l-bg{display:inline}
+.is-zh .l-de{display:none}
+.is-zh .l-zh{display:inline}
 .is-bg .l-de{display:none}
 .ccs :focus-visible{outline:2px solid var(--acc,#8F73FF);outline-offset:3px}
 .ccs ::selection{background:var(--acc,#8F73FF);color:#0A0A0D}
