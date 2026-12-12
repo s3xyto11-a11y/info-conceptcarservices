@@ -89,6 +89,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <a href="#ueber-uns"><i class="mn">03</i><span class="l-de">Über uns</span><span class="l-en" lang="en">About</span><span class="l-bg" lang="bg">За нас</span><span class="l-zh" lang="zh-Hans">关于我们</span></a>
 <a id="gallery-link" href="gallery.html"><i class="mn">04</i><span class="l-de">Galerie</span><span class="l-en" lang="en">Gallery</span><span class="l-bg" lang="bg">Галерия</span><span class="l-zh" lang="zh-Hans">图库</span></a>
 <a href="#kontakt"><i class="mn">05</i><span class="l-de">Kontakt</span><span class="l-en" lang="en">Contact</span><span class="l-bg" lang="bg">Контакти</span><span class="l-zh" lang="zh-Hans">联系我们</span></a>
+<a class="privacy-link" href="datenschutz.html"><i class="mn" aria-hidden="true">06</i><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a>
 </nav>
 </div>
 </header>
@@ -337,7 +338,7 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 <p><span class="l-de">Nennen Sie uns Fahrzeug, Ort und Zeitraum. Sie hören persönlich von uns.</span><span class="l-en" lang="en">Tell us the car, the location and the dates. You will hear from us personally.</span><span class="l-bg" lang="bg">Разкажете ни за автомобила, мястото и датите. Ще се свържем лично с вас.</span><span class="l-zh" lang="zh-Hans">请告诉我们车辆、地点和日期。我们会亲自与您联系。</span></p>
 <dl>
 <div><dt><span class="l-de">E-Mail</span><span class="l-en" lang="en">Email</span><span class="l-bg" lang="bg">Имейл</span><span class="l-zh" lang="zh-Hans">电子邮箱</span></dt><dd><a href="mailto:info@conceptcarservices.com">info@conceptcarservices.com</a></dd></div>
-<div><dt><span class="l-de">Telefon</span><span class="l-en" lang="en">Phone</span><span class="l-bg" lang="bg">Телефон</span><span class="l-zh" lang="zh-Hans">电话</span></dt><dd><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span></dd></div>
+<div><dt><span class="l-de">Telefon</span><span class="l-en" lang="en">Phone</span><span class="l-bg" lang="bg">Телефон</span><span class="l-zh" lang="zh-Hans">电话</span></dt><dd><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span><br><a class="privacy-link" href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a></dd></div>
 <div><dt><span class="l-de">Sitz</span><span class="l-en" lang="en">Based in</span><span class="l-bg" lang="bg">База</span><span class="l-zh" lang="zh-Hans">所在地</span></dt><dd><span class="l-de">Stara Zagora, Bulgarien</span><span class="l-en" lang="en">Stara Zagora, Bulgaria</span><span class="l-bg" lang="bg">Стара Загора, България</span><span class="l-zh" lang="zh-Hans">保加利亚旧扎戈拉</span></dd></div>
 </dl>
 </div>
@@ -389,19 +390,20 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 .ft .loc{font-size:14px;color:var(--mut);margin-top:6px}
 .ft .ct{font-size:14px;line-height:1.7;color:var(--mut)}
 .ft .ct a{text-decoration:none}
+.ft .ct .privacy-link{text-decoration:underline;text-underline-offset:3px}
 .ft .ct a:hover{color:#9CCBFF}
 .ft .bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;margin-top:44px;padding:12px 0 30px;border-top:1px solid var(--line)}
 .ft .bot small{font-size:13px;line-height:44px;color:var(--dim)}
 .ft .legal{display:flex;flex-wrap:wrap;gap:0 28px}
 .ft .legal a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none;color:var(--mut)}
-.ft .legal .privacy-link{font-size:15px}
+.ft .legal .privacy-link{font-size:17px}
 .ft .legal a:hover{color:#fff}
 </style>
 <footer class="ft">
 <div class="wrap">
 <div class="top">
 <div><a class="brand" href="#top" aria-label="Concept Car Services Ltd."><svg class="brand-car" viewBox="0 -262 1012 300" aria-hidden="true"><path fill="#EEF0F3" d="M 30,-48 L 12,-62 C 4,-90 6,-128 22,-156 L 72,-170 L 94,-163 C 190,-192 300,-238 400,-250 C 470,-258 540,-252 592,-226 C 632,-206 662,-192 702,-186 C 800,-172 900,-156 965,-134 C 990,-126 1002,-108 1000,-86 L 992,-52 L 940,-42 L 842.6,-42 A 88 88 0 0 0 677.4,-42 L 282.6,-42 A 88 88 0 0 0 117.4,-42 Z"/><path fill="#0B0C0F" d="M 300,-190 C 360,-222 440,-236 520,-228 C 560,-222 585,-210 600,-196 L 560,-186 Z" opacity=".55"/><circle cx="200" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/><circle cx="760" cy="-42" r="66" fill="#000" stroke="#EEF0F3" stroke-width="20"/></svg><span class="bw"><span class="b1">Concept Car</span><span class="b2">Services</span></span></a><div class="loc">Concept Car Services Ltd. · <span class="l-de">Stara Zagora, Bulgarien</span><span class="l-en" lang="en">Stara Zagora, Bulgaria</span><span class="l-bg" lang="bg">Стара Загора, България</span><span class="l-zh" lang="zh-Hans">保加利亚旧扎戈拉</span></div></div>
-<div class="ct"><a href="mailto:info@conceptcarservices.com">info@conceptcarservices.com</a><br><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span></div>
+<div class="ct"><a href="mailto:info@conceptcarservices.com">info@conceptcarservices.com</a><br><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span><br><a class="privacy-link" href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a></div>
 </div>
 <div class="bot">
 <small>© 2026 Concept Car Services Ltd.</small>
@@ -848,7 +850,7 @@ body{font-weight:400}
   .menu-b i::before,.menu-b i::after{content:"";position:absolute;left:9px;right:9px;height:1.5px;background:#fff;transition:transform .35s cubic-bezier(.6,0,.2,1),top .35s}
   .menu-b i::before{top:13px}.menu-b i::after{top:20px}
   .hd.open .menu-b i::before{top:16.5px;transform:rotate(45deg)}.hd.open .menu-b i::after{top:16.5px;transform:rotate(-45deg)}
-  .hd .nav{position:absolute;top:calc(100% + 8px);right:clamp(20px,3vw,40px);z-index:60;display:flex;flex-direction:column;gap:0;width:min(360px,calc(100vw - 40px));padding:10px 0;order:0;
+  .hd .nav{position:absolute;top:calc(100% + 8px);right:clamp(20px,3vw,40px);z-index:60;display:flex;flex-direction:column;gap:0;width:min(360px,calc(100vw - 40px));max-height:calc(100dvh - 100px);overflow-y:auto;padding:10px 0;order:0;
     background:rgba(6,8,12,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
     opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .35s cubic-bezier(.16,.84,.24,1),visibility 0s .35s}
   .hd.open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s cubic-bezier(.16,.84,.24,1)}
