@@ -303,42 +303,23 @@ h2{margin:24px 0 0;font:700 clamp(30px,3.4vw,50px)/1.1 var(--head);letter-spacin
 </section>
 
 <style>
-.contact{background:transparent}
-.contact .split>.info{flex:1 1 360px}
-.contact .split>.formbox{flex:1 1 520px}
-.info>p{margin:24px 0 0;font-size:18px;color:#B9C1D2}
 dl{margin:40px 0 0;border-bottom:1px solid var(--line)}
 dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
 dt{font-size:14px;color:var(--dim)}
 dd{margin:0;font-size:16px;text-align:right}
-dd a{text-decoration:none;border-bottom:1px solid rgba(47,139,255,.5)}
-dd a:hover{color:#9CCBFF}
-.formbox{position:relative;transition:transform .25s ease-out,opacity .8s,box-shadow .3s;padding:clamp(24px,3vw,40px);border-radius:8px;background:rgba(10,16,34,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(47,139,255,.28);box-shadow:0 30px 80px -40px rgba(47,139,255,.6)}
-.formbox::before{content:"";position:absolute;left:10%;right:10%;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 14px var(--blue)}
-form{display:flex;flex-direction:column;gap:22px;margin:0}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px 20px}
-label,.flab{display:block;margin:0 0 8px;font:600 12px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.field{display:block;width:100%;height:50px;padding:0 16px;border-radius:3px;border:1px solid rgba(160,190,255,.18);background:rgba(3,6,14,.7);color:var(--ink);font:16px/1.4 var(--body);transition:border-color .2s,box-shadow .2s}
-textarea.field{height:120px;padding:14px 16px;resize:vertical}
-.field:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,139,255,.22)}
-.field.err{border-color:#FF5A4E;box-shadow:0 0 0 3px rgba(255,90,78,.2)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:3px;cursor:pointer;font:500 14px/1 var(--body);color:#C9D0DE;background:#050811;border:1px solid rgba(160,190,255,.18);transition:all .2s}
-.chip:hover{border-color:rgba(47,139,255,.6)}
-.chip.is-on{color:#fff;background:rgba(47,139,255,.18);border-color:var(--blue);box-shadow:0 0 14px rgba(47,139,255,.35)}
-.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:6px}
-.send p{flex:1 1 200px;margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
-.sent{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:24px}
-.sent h3{margin:0;font:700 30px/1.15 var(--head)}
-.sent p{max-width:440px;margin:0;color:#B3BBCC}
 </style>
 <section id="kontakt" class="sec contact" aria-labelledby="kontakt-h">
-<div class="wrap split">
+<div class="wrap contact-grid">
 <div class="info rv">
+<div class="contact-intro">
 <span class="eye"><span class="l-de">Kontakt</span><span class="l-en" lang="en">Contact</span><span class="l-bg" lang="bg">Контакти</span><span class="l-zh" lang="zh-Hans">联系我们</span></span>
 <h2 id="kontakt-h"><span class="l-de">Ihr nächster Einsatz <span class="hl">beginnt hier.</span></span><span class="l-en" lang="en">Your next assignment <span class="hl">starts here.</span></span><span class="l-bg" lang="bg">Следващият ви проект <span class="hl">започва тук.</span></span><span class="l-zh" lang="zh-Hans">您的下一个项目<span class="hl">从这里开始。</span></span></h2>
 <p><span class="l-de">Nennen Sie uns Fahrzeug, Ort und Zeitraum. Sie hören persönlich von uns.</span><span class="l-en" lang="en">Tell us the car, the location and the dates. You will hear from us personally.</span><span class="l-bg" lang="bg">Разкажете ни за автомобила, мястото и датите. Ще се свържем лично с вас.</span><span class="l-zh" lang="zh-Hans">请告诉我们车辆、地点和日期。我们会亲自与您联系。</span></p>
-<dl>
+</div>
+<div class="contact-photo">
+<img src="assets/gallery/img_9241-thumb.jpg" width="600" height="450" alt="" loading="lazy" decoding="async">
+</div>
+<dl class="contact-details">
 <div><dt><span class="l-de">E-Mail</span><span class="l-en" lang="en">Email</span><span class="l-bg" lang="bg">Имейл</span><span class="l-zh" lang="zh-Hans">电子邮箱</span></dt><dd><a href="mailto:info@conceptcarservices.com">info@conceptcarservices.com</a></dd></div>
 <div><dt><span class="l-de">Telefon</span><span class="l-en" lang="en">Phone</span><span class="l-bg" lang="bg">Телефон</span><span class="l-zh" lang="zh-Hans">电话</span></dt><dd><a href="tel:+359888817774">+359 888 817 774</a> <span class="l-de">(Mobil)</span><span class="l-en" lang="en">(mobile)</span><span class="l-bg" lang="bg">(мобилен)</span><span class="l-zh" lang="zh-Hans">（手机）</span><br><a href="tel:+359899808808">+359 899 808 808</a> <span class="l-de">(Büro)</span><span class="l-en" lang="en">(office)</span><span class="l-bg" lang="bg">(офис)</span><span class="l-zh" lang="zh-Hans">（办公室）</span><br><a class="privacy-link" href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a></dd></div>
 <div><dt><span class="l-de">Sitz</span><span class="l-en" lang="en">Based in</span><span class="l-bg" lang="bg">База</span><span class="l-zh" lang="zh-Hans">所在地</span></dt><dd><span class="l-de">Stara Zagora, Bulgarien</span><span class="l-en" lang="en">Stara Zagora, Bulgaria</span><span class="l-bg" lang="bg">Стара Загора, България</span><span class="l-zh" lang="zh-Hans">保加利亚旧扎戈拉</span></dd></div>
@@ -346,7 +327,8 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 </div>
 <div class="formbox rv">
 <div id="form-wrap">
-<form id="anfrage" novalidate>
+<h3 class="form-title" id="enquiry-h"><span class="l-de">Projektanfrage</span><span class="l-en" lang="en">Project enquiry</span><span class="l-bg" lang="bg">Запитване за проект</span><span class="l-zh" lang="zh-Hans">项目咨询</span></h3>
+<form id="anfrage" novalidate aria-labelledby="enquiry-h">
 <div class="row2">
 <div><label for="f-name"><span class="l-de">Name</span><span class="l-en" lang="en">Name</span><span class="l-bg" lang="bg">Име</span><span class="l-zh" lang="zh-Hans">姓名</span></label><input class="field" id="f-name" name="name" type="text" autocomplete="name"></div>
 <div><label for="f-firma"><span class="l-de">Unternehmen</span><span class="l-en" lang="en">Company</span><span class="l-bg" lang="bg">Компания</span><span class="l-zh" lang="zh-Hans">公司</span></label><input class="field" id="f-firma" name="firma" type="text" autocomplete="organization"></div>
@@ -369,7 +351,7 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 </div>
 <div class="row2"><div><label for="f-ort"><span class="l-de">Ort</span><span class="l-en" lang="en">Location</span><span class="l-bg" lang="bg">Място</span><span class="l-zh" lang="zh-Hans">地点</span></label><input class="field" id="f-ort" name="ort" type="text"></div><div><label for="f-zeit"><span class="l-de">Zeitraum</span><span class="l-en" lang="en">Dates</span><span class="l-bg" lang="bg">Период</span><span class="l-zh" lang="zh-Hans">日期</span></label><input class="field" id="f-zeit" name="zeitraum" type="text"></div></div>
 <div><label for="f-text"><span class="l-de">Nachricht</span><span class="l-en" lang="en">Message</span><span class="l-bg" lang="bg">Съобщение</span><span class="l-zh" lang="zh-Hans">留言</span></label><textarea class="field" id="f-text" name="nachricht" rows="4"></textarea></div>
-<div class="check-row">
+<div class="check-row check-row--privacy">
 <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="f-privacy-error">
 <div>
 <label for="f-privacy"><span class="l-de">Ich habe zur Kenntnis genommen, wie meine Daten für diese Anfrage verarbeitet werden.</span><span class="l-en" lang="en">I understand how my data is processed for this enquiry.</span><span class="l-bg" lang="bg">Запознах се с начина, по който се обработват данните ми за това запитване.</span><span class="l-zh" lang="zh-Hans">我已了解提交此咨询后个人数据的处理方式。</span><span class="req" aria-hidden="true">*</span></label>
@@ -378,7 +360,7 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 </div>
 </div>
 <div class="send">
-<button type="submit" class="btn"><span class="l-de">Anfrage senden</span><span class="l-en" lang="en">Send enquiry</span><span class="l-bg" lang="bg">Изпратете запитване</span><span class="l-zh" lang="zh-Hans">发送咨询</span></button>
+<button type="submit" class="btn"><span class="l-de">Anfrage senden</span><span class="l-en" lang="en">Send enquiry</span><span class="l-bg" lang="bg">Изпратете запитване</span><span class="l-zh" lang="zh-Hans">发送咨询</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
 <p><span class="req" aria-hidden="true">*</span> <span class="l-de">Pflichtfeld.</span><span class="l-en" lang="en">Required.</span><span class="l-bg" lang="bg">Задължително поле.</span><span class="l-zh" lang="zh-Hans">必填项。</span><br><span class="l-de">Öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an info@conceptcarservices.com.</span><span class="l-en" lang="en">Opens your email app with a pre-filled message to info@conceptcarservices.com.</span><span class="l-bg" lang="bg">Отваря имейл приложението ви с подготвено съобщение до info@conceptcarservices.com.</span><span class="l-zh" lang="zh-Hans">打开您的电子邮件应用，并预填发往 info@conceptcarservices.com 的邮件。</span></p>
 </div>
 </form>
@@ -497,11 +479,11 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
   addEventListener('scroll', prog, { passive: true }); prog();
 
   // ---------- card glow ----------
-  document.querySelectorAll('.card, .formbox').forEach(c => {
+  document.querySelectorAll('.card').forEach(c => {
     c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      if (!reduce && e.pointerType === 'mouse') c.style.transform = `perspective(900px) rotateX(${(-y * (c.classList.contains('card') ? 3 : 1.2)).toFixed(2)}deg) rotateY(${(x * (c.classList.contains('card') ? 4 : 1.5)).toFixed(2)}deg) translateZ(0)`;
+      if (!reduce && e.pointerType === 'mouse') c.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateZ(0)`;
     });
     c.addEventListener('pointerleave', () => { c.style.transform = ''; });
   });
@@ -618,7 +600,7 @@ h2{font:200 clamp(34px,4vw,60px)/1.08 var(--head);letter-spacing:-.03em}
 .card h3{margin-top:70px;font:300 26px/1.2 var(--head);letter-spacing:-.01em;text-transform:none}
 .card .sub{margin-top:10px;font:400 9.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .card p{color:#8F96A3;font-size:15px}
-.split .txt p,.about p,.info>p{color:#A9AFBA;font-size:17px;line-height:1.75}
+.split .txt p,.about p{color:#A9AFBA;font-size:17px;line-height:1.75}
 .vals{padding:0 30px;border-radius:0;background:rgba(3,4,6,.7);backdrop-filter:blur(22px);border-color:var(--line)}
 .val{padding:30px 0 30px 26px}
 .val::before{top:38px;width:5px;height:5px;background:#fff;box-shadow:none}
@@ -632,18 +614,7 @@ h2{font:200 clamp(34px,4vw,60px)/1.08 var(--head);letter-spacing:-.03em}
 .screen::before{display:none}
 .screen video{border-radius:0}
 .screen figcaption{margin:14px 16px 16px;color:#7E8592;font-size:15px}
-.formbox{border-radius:0;background:rgba(3,4,6,.78);backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:none}
-.formbox::before{display:none}
-label,.flab{font:400 9.5px/1.4 var(--mono);letter-spacing:.2em;color:var(--mut)}
-.field{border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:transparent;padding:0 2px}
-textarea.field{border:1px solid rgba(255,255,255,.14);padding:14px}
-.field:focus{border-color:#fff;box-shadow:none}
-.chip{border-radius:0;font:300 14px/1 var(--head);background:transparent;border:1px solid rgba(255,255,255,.16);color:#B9BEC8}
-.chip:hover{border-color:rgba(255,255,255,.5)}
-.chip.is-on{background:#EEF0F3;color:#000;border-color:#EEF0F3;box-shadow:none}
 dd a{border-bottom:1px solid rgba(255,255,255,.25)}dd a:hover{color:#fff}
-.sent h3{font:200 34px/1.15 var(--head)}
-.sent svg circle{stroke:#fff;filter:none!important}
 .ft{background:rgba(0,0,0,.7)}
 .ft::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);box-shadow:none}
 .ft .brand{font-size:13px}
@@ -669,7 +640,7 @@ h2 .hl,.sec h2 .hl{font-weight:700;color:inherit}
 .specs dd{text-align:left;margin:10px 0 0;font:300 clamp(24px,2.4vw,34px)/1 var(--head);letter-spacing:-.03em;color:#fff;white-space:nowrap}
 @media (max-width:760px){.specs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;margin-top:40px}}
 /* paper sections */
-.stats,.contact{background:var(--paper);color:var(--carbon);backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+.stats{background:var(--paper);color:var(--carbon);backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 .stats .wrap{padding-top:clamp(80px,9vw,130px)}
 .hd.solid{background:rgba(0,0,0,.9)}
 .manifesto{margin:0;max-width:1000px;font-weight:300;font-size:clamp(34px,4.6vw,70px);line-height:1.02;letter-spacing:-.04em;color:var(--carbon)}
@@ -681,23 +652,6 @@ h2 .hl,.sec h2 .hl{font-weight:700;color:inherit}
 .lbl{color:var(--acc)}
 .stat p,.stat.big p{color:#4A505C;text-shadow:none}
 .stat.big p{color:var(--carbon)}
-.contact .eye{color:#6A7180}
-.contact h2{color:var(--carbon);text-shadow:none}
-.contact .info>p{color:#4A505C;text-shadow:none}
-.contact dl{border-color:rgba(0,0,0,.12)}.contact dl>div{border-color:rgba(0,0,0,.12)}
-.contact dt{color:#7A808C}.contact dd{color:var(--carbon)}.contact dd a{border-color:rgba(0,0,0,.3)}.contact dd a:hover{color:var(--acc)}
-.contact .formbox{background:#fff;border:0;box-shadow:0 40px 80px -50px rgba(0,0,0,.35);backdrop-filter:none;color:var(--carbon)}
-.contact label,.contact .flab{color:#6A7180}
-.contact .field{color:var(--carbon);border-bottom-color:rgba(0,0,0,.22)}
-.contact textarea.field{border-color:rgba(0,0,0,.18)}
-.contact .field:focus{border-color:var(--acc)}
-.contact .chip{color:#3A3F48;border-color:rgba(0,0,0,.18)}
-.contact .chip:hover{border-color:var(--carbon)}
-.contact .chip.is-on{background:var(--carbon);color:#fff;border-color:var(--carbon)}
-.contact .btn{background:var(--carbon);color:#fff}.contact .btn:hover{background:var(--acc)}
-.contact .send p{color:#7A808C}
-.contact .sent h3{color:var(--carbon)}.contact .sent p{color:#4A505C}.contact .sent svg circle{stroke:var(--acc)}.contact .sent svg path{stroke:var(--carbon)}
-.contact .val,.contact p{text-shadow:none}
 /* services configurator */
 @media (min-width:900px){
   .cards.cfg{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:0;background:none;border:0;border-top:1px solid var(--line)}
@@ -802,7 +756,6 @@ body{font-weight:400}
 }
 .chap{font-size:10px}
 .stat p{color:#3E444F;font-size:16px}
-.contact .send p{color:#5F6672}
 </style>
 <style id="logo">
 /* LOGO: dark-background version of the brand mark */
@@ -815,44 +768,82 @@ body{font-weight:400}
 .ft .brand-car{width:84px}.ft .b1{font-size:20px}.ft .b2{font-size:11px}
 @media (max-width:560px){.brand{gap:9px}.brand-car{width:48px}.b1{font-size:13px;letter-spacing:.12em}.b2{font-size:8.5px;letter-spacing:.4em}.b2::before{width:10px}}
 </style>
-<style id="contact2">
-/* CONTACT: dark graphite band like the rest of the site; boxed fields in two-column rows */
-.contact{background:#0A0C11;color:var(--ink);border-top:1px solid rgba(255,255,255,.08)}
-.contact .split{gap:48px 72px}
-.contact .eye{color:#BFC4CE}
-.contact h2{color:#fff}
-.contact .info>p{color:#C7CCD5}
-.contact dl{border-color:rgba(255,255,255,.1)}
-.contact dl>div{border-color:rgba(255,255,255,.1);padding:18px 0}
-.contact dt{color:#8C93A1;font:400 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase}
-.contact dd{color:#fff;font-size:17px}
-.contact dd a{border-color:rgba(44,107,255,.7)}.contact dd a:hover{color:#8FB2FF}
-.contact .formbox{background:#12151C;border:1px solid rgba(255,255,255,.09);box-shadow:0 40px 80px -40px rgba(0,0,0,.9);color:var(--ink);padding:clamp(24px,3.4vw,44px)}
-.contact .formbox::before{display:block;left:0;right:auto;width:64px;height:2px;background:var(--acc);box-shadow:none}
-.contact form{gap:24px}
-.contact .row2{gap:24px 20px}
-.contact .check-row{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;color:#C7CCD5}
-.contact .check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
-.contact .check-row input[aria-invalid="true"]{outline:2px solid #FF5A5A;outline-offset:2px}
-.contact .check-row label{margin:0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer}
-.contact .check-row a{color:#A8C6FF;text-underline-offset:3px}
-.contact .form-error{margin:6px 0 0;color:#FF9A9A;font-size:13px}
-.contact label,.contact .flab{color:#AEB4BF;font-size:11px}
-.req{color:#FF5A5A;margin-left:4px}
-.contact .field{height:52px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:2px;background:rgba(255,255,255,.035);color:#fff}
-.contact textarea.field{height:140px;padding:14px;border-color:rgba(255,255,255,.14)}
-.contact .field:hover{border-color:rgba(255,255,255,.28)}
-.contact .field:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(44,107,255,.25);background:rgba(255,255,255,.055)}
-.contact .field.err{border-color:#FF5A4E;box-shadow:0 0 0 3px rgba(255,90,78,.2)}
-.contact .field:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #1A1E27 inset;-webkit-text-fill-color:#fff}
-.contact .chips{gap:8px}
-.contact .chip{color:#C7CCD5;border-color:rgba(255,255,255,.16);background:transparent}
-.contact .chip:hover{border-color:rgba(255,255,255,.45);color:#fff}
-.contact .chip.is-on{background:var(--acc);border-color:var(--acc);color:#fff}
-.contact .send{margin-top:4px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
-.contact .btn{background:var(--acc);color:#fff}.contact .btn:hover{background:#fff;color:#000}
-.contact .send p{color:#8C93A1}
-.contact .sent h3{color:#fff}.contact .sent p{color:#C7CCD5}.contact .sent svg circle{stroke:var(--acc)}.contact .sent svg path{stroke:#fff}
+<style id="contact-layout">
+.contact{
+  --contact-blue:#1e50cb;--contact-paper:#f4f7fc;--contact-ink:#111d34;
+  color:#edf3ff;padding-block:clamp(76px,10vw,148px);
+  background:radial-gradient(ellipse at 9% 0%,#1a3562 0,transparent 58%),radial-gradient(ellipse at 96% 78%,#142a51 0,transparent 44%),#080f1d;
+  border-top:1px solid #293b58
+}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(18px,3vw,42px);align-items:start}
+.contact .info{overflow:hidden;border:1px solid #375073;border-radius:20px 20px 44px 20px;background:#0e192b}
+.contact-intro{padding:clamp(24px,3.8vw,48px) clamp(22px,3.1vw,38px) clamp(24px,3vw,38px)}
+.contact .eye{color:#c3d6fa}
+.contact .eye::before{width:26px;background:#79a6ff;box-shadow:none}
+.contact h2{color:#f4f7ff;margin:18px 0 0;font-size:clamp(36px,4.6vw,65px);line-height:1.04;text-shadow:none}
+.contact h2 .hl{color:#8fb7ff;text-shadow:none}
+.contact-intro p{margin:18px 0 0;max-width:38ch;color:#bacbe4;font-size:17px;line-height:1.55;text-wrap:pretty}
+.contact-photo{position:relative;overflow:hidden;aspect-ratio:1.8;background:#182c47}
+.contact-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 69%}
+.contact-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,34,59,.13) 20%,rgba(14,25,43,.48) 90%,#0e192b)}
+.contact-details{margin:0;padding:6px clamp(22px,3.1vw,38px) 18px;border:0}
+.contact-details>div{display:grid;gap:6px;padding:15px 0;border-top:1px solid #263a57}
+.contact-details dt{color:#aac2e8;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.contact-details dd{margin:0;color:#f1f5ff;text-align:left;font-size:16px;line-height:1.55}
+.contact-details a{border:0;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#627fae;overflow-wrap:anywhere}
+.contact-details a:hover{color:#a7c7ff;text-decoration-color:currentColor}
+.contact-details .privacy-link{color:#bfd1ef;font-size:14px}
+
+.contact .formbox{
+  margin-top:clamp(12px,3vw,38px);padding:clamp(22px,3.7vw,46px);
+  color:var(--contact-ink);color-scheme:light;background:linear-gradient(135deg,#fff,var(--contact-paper) 80%);
+  border:1px solid #cfdaee;border-radius:20px 48px 20px 20px;box-shadow:0 24px 70px rgba(2,8,22,.45)
+}
+.contact .form-title{margin:0 0 27px;padding-bottom:18px;border-bottom:1px solid #ced9ec;color:var(--contact-ink);font:600 clamp(26px,3vw,38px)/1.08 var(--head);letter-spacing:-.03em}
+.contact form{display:grid;gap:21px}
+.contact .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact label,.contact .flab{display:block;margin:0 0 7px;color:#31486e;font:600 14px/1.35 var(--body)}
+.contact .req{color:#a2263b;margin-left:4px}
+.contact .field{
+  width:100%;display:block;height:50px;padding:0 13px;color:var(--contact-ink);background:#fff;border:1px solid #93a6c4;
+  border-radius:9px;font:16px/1.4 var(--body);transition:border-color .2s,box-shadow .2s
+}
+.contact textarea.field{height:124px;padding:12px 13px;resize:vertical}
+.contact .field:hover{border-color:#5d7bab}
+.contact .field:focus{border-color:var(--contact-blue);box-shadow:0 0 0 3px #dce7ff}
+.contact .formbox :is(input,textarea,button,a):focus-visible{outline:2px solid var(--contact-blue);outline-offset:3px}
+.contact .field.err{border-color:#ad2c40;box-shadow:0 0 0 2px #f4d8df}
+.contact .form-error{margin:5px 0 0;color:#9e2438;font-size:13px}
+.contact .chips{display:flex;flex-wrap:wrap;gap:8px}
+.contact .chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #96a9c5;border-radius:999px;background:#fff;color:#203a66;cursor:pointer;font:600 14px/1.25 var(--body)}
+.contact .chip:hover{border-color:var(--contact-blue);background:#e8efff}
+.contact .chip.is-on{border-color:#183c8d;background:#183c8d;color:#fff}
+.contact .check-row{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:11px;color:#283e60}
+.contact .check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--contact-blue);cursor:pointer}
+.contact .check-row input[aria-invalid="true"]{outline:2px solid #ad2c40;outline-offset:2px}
+.contact .check-row label{margin:0;color:inherit;font:inherit;cursor:pointer}
+.contact .check-row a{color:#174bb4;text-underline-offset:3px}
+.contact .check-row--privacy{padding:14px;border:1px solid #c9d8f4;border-radius:12px;background:#e8effc}
+.contact .send{display:flex;flex-wrap:wrap;align-items:center;gap:13px 18px;padding-top:18px;border-top:1px solid #ced9ec}
+.contact .send .btn{min-height:50px;height:auto;padding:11px 17px;border-radius:10px;justify-content:space-between;gap:14px;color:#fff;background:var(--contact-blue);box-shadow:none}
+.contact .send .btn:hover{color:#fff;background:#153f9c}
+.contact .send .btn-arrow{font-size:20px;line-height:1}
+.contact .send p{flex:1 1 200px;margin:0;color:#465b7b;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.contact .sent{display:grid;justify-items:start;gap:16px}
+.contact .sent h3{margin:0;color:var(--contact-ink);font:600 30px/1.15 var(--head)}
+.contact .sent p{margin:0;color:#465b7b}
+.contact .sent svg{color:var(--contact-blue)}
+.contact .sent svg circle,.contact .sent svg path{stroke:currentColor;filter:none}
+@media (max-width:840px){
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .contact .formbox{margin-top:0}
+  .contact-photo{aspect-ratio:2}
+}
+@media (max-width:520px){
+  .contact .info,.contact .formbox{border-radius:16px 28px 16px 16px}
+  .contact .row2{grid-template-columns:minmax(0,1fr)}
+  .contact .send .btn{width:100%}
+}
 </style>
 <style id="stats-dark">
 /* page 2 (numbers) goes dark glass so the unloading scene stays visible behind it */
