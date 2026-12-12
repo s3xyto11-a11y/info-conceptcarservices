@@ -394,6 +394,7 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 .ft .bot small{font-size:13px;line-height:44px;color:var(--dim)}
 .ft .legal{display:flex;flex-wrap:wrap;gap:0 28px}
 .ft .legal a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none;color:var(--mut)}
+.ft .legal .privacy-link{font-size:15px}
 .ft .legal a:hover{color:#fff}
 </style>
 <footer class="ft">
@@ -406,7 +407,7 @@ textarea.field{height:120px;padding:14px 16px;resize:vertical}
 <small>© 2026 Concept Car Services Ltd.</small>
 <div class="legal">
 <a href="impressum.html"><span class="l-de">Impressum</span><span class="l-en" lang="en">Legal notice</span><span class="l-bg" lang="bg">Правна информация</span><span class="l-zh" lang="zh-Hans">法律声明</span></a>
-<a href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a>
+<a class="privacy-link" href="datenschutz.html"><span class="l-de">Datenschutz</span><span class="l-en" lang="en">Privacy</span><span class="l-bg" lang="bg">Поверителност</span><span class="l-zh" lang="zh-Hans">隐私政策</span></a>
 </div>
 </div>
 </div>
@@ -754,8 +755,6 @@ body{font-weight:400}
   .cfg .card p{color:#D6DAE1}
   .cfg .card h3{font-weight:400}
 }
-.hud{font-size:10.5px;color:#AEB4BF;background:rgba(3,5,10,.82)}
-.hs::before{color:#737A87}
 .chap{font-size:10px}
 .stat p{color:#3E444F;font-size:16px}
 .contact .send p{color:#5F6672}
@@ -907,21 +906,6 @@ body{font-weight:400}
   }
 }
 </script>
-<style>
-.hud{position:fixed;right:clamp(16px,2.4vw,34px);bottom:clamp(16px,3vh,30px);z-index:45;width:230px;padding:14px 16px 12px;background:rgba(3,5,10,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:400 9.5px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#7E8592;pointer-events:none}
-.hud-top{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);color:#C9CED8}
-.hud-top i{width:7px;height:7px;border-radius:50%;background:#2F8BFF;box-shadow:0 0 0 0 rgba(47,139,255,.7);animation:hudp 1.8s infinite}
-@keyframes hudp{to{box-shadow:0 0 0 9px rgba(47,139,255,0)}}
-.hud ol{margin:0;padding:0;list-style:none;display:grid;gap:7px;counter-reset:s}
-.hs{position:relative;padding-left:26px;transition:color .4s}
-.hs::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;color:#4E5562}
-.hs.on{color:#fff}.hs.on::before{color:#2F8BFF}
-.hud-bar{height:2px;margin-top:12px;background:rgba(255,255,255,.08)}.hud-bar i{display:block;height:100%;width:calc((var(--k,0) + 1) * 25%);background:#2F8BFF;transition:width .6s cubic-bezier(.16,.84,.24,1)}
-html[lang=de] .hud .l-de,html[lang=en] .hud .l-en,html[lang=bg] .hud .l-bg,html[lang=zh-Hans] .hud .l-zh{display:inline}
-@media (max-width:760px){.hud{display:none}}
-</style>
-<div class="hud" id="hud" aria-hidden="true"><div class="hud-top"><i></i>PGA 20341 CC · LIVE</div><ol>
-<li class="hs on"><span class="l-de">Verladen</span><span class="l-en" lang="en">Loading</span><span class="l-bg" lang="bg">Товарене</span><span class="l-zh" lang="zh-Hans">装载</span></li><li class="hs"><span class="l-de">Sichern</span><span class="l-en" lang="en">Securing</span><span class="l-bg" lang="bg">Укрепване</span><span class="l-zh" lang="zh-Hans">固定</span></li><li class="hs"><span class="l-de">Entladen</span><span class="l-en" lang="en">Unloading</span><span class="l-bg" lang="bg">Разтоварване</span><span class="l-zh" lang="zh-Hans">卸载</span></li><li class="hs"><span class="l-de">Übergeben</span><span class="l-en" lang="en">Handover</span><span class="l-bg" lang="bg">Предаване</span><span class="l-zh" lang="zh-Hans">交接</span></li></ol><div class="hud-bar"><i></i></div></div>
 <script>
 {
   // dropdown menu: toggle, close on link, outside click or Escape
@@ -957,7 +941,6 @@ const path = (stops, p) => { if (p <= stops[0].p) return stops[0].v.clone(); for
 // camera story along the page: hanging container → lowered → doors → covered car rolls out → the yard
 const CAM = [{ p: 0, v: V(-2, 8, 36) }, { p: .1, v: V(-6, 3.6, 19) }, { p: .18, v: V(2.5, 2.3, 14.5) }, { p: .3, v: V(4.5, 2, 18) }, { p: .44, v: V(7, 2.8, 20) }, { p: .58, v: V(10, 5, 24) }, { p: .66, v: V(5, 9, 27) }, { p: .73, v: V(26, 14, -8) }, { p: .8, v: V(9, 8, 14) }, { p: .9, v: V(-10, 13, 18) }, { p: 1, v: V(-22, 18, 30) }];
 const LOOK = [{ p: 0, v: V(-8, 4.5, -14) }, { p: .1, v: V(0, 1.8, 0) }, { p: .18, v: V(0, 1.2, 3) }, { p: .3, v: V(0, 1, 9.5) }, { p: .44, v: V(0, 1, 11.5) }, { p: .58, v: V(0, 1.5, 4) }, { p: .66, v: V(0, 2.5, -24) }, { p: .73, v: V(0, 3, -45) }, { p: .8, v: V(0, 5, -95) }, { p: .9, v: V(0, 22, -210) }, { p: 1, v: V(0, 14, -220) }];
-const STEPS = [{ p: 0, k: 0 }, { p: .07, k: 1 }, { p: .13, k: 2 }, { p: .36, k: 3 }];
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const DPR = Math.min(devicePixelRatio || 1, 1.5);
@@ -1372,9 +1355,6 @@ const lens = new ShaderPass({
 });
 composer.addPass(lens); composer.addPass(new OutputPass());
 
-// ---------- HUD (logistics step) ----------
-const hud = document.getElementById('hud'), hudSteps = hud ? [...hud.querySelectorAll('.hs')] : [];
-
 // ---------- size / input ----------
 let W = 1, H = 1;
 function resize() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); composer.setSize(W, H); bloom.setSize(W * DPR * .5, H * DPR * .5); camera.aspect = W / H; camera.fov = W / H < 1 ? 52 : 36; camera.updateProjectionMatrix(); rainU.uPx.value = 30 * DPR * (H / 900); }
@@ -1383,7 +1363,7 @@ let mx = 0, my = 0, smx = 0, smy = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
 
 // ---------- loop ----------
-let prevIc = 0, curP = 0, last = performance.now(), t = 0, camPos = CAM[0].v.clone(), camLook = LOOK[0].v.clone(), stepK = -1;
+let prevIc = 0, curP = 0, last = performance.now(), t = 0, camPos = CAM[0].v.clone(), camLook = LOOK[0].v.clone();
 const start = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -1472,9 +1452,6 @@ function frame(now) {
   camera.position.set(camPos.x + smx * .8, camPos.y - smy * .4, camPos.z);
   camera.lookAt(camLook.x - (narrow ? 0 : 3.6 * heroK), camLook.y + (narrow ? 2.4 * heroK : 0), camLook.z);
   rainU.uTime.value = t; lens.uniforms.uTime.value = t;
-  // HUD step
-  let k = 0; STEPS.forEach(s => { if (curP >= s.p) k = s.k; });
-  if (k !== stepK && hudSteps.length) { stepK = k; hudSteps.forEach((h, i) => h.classList.toggle('on', i === k)); hud.style.setProperty('--k', k); }
   composer.render();
 }
 document.documentElement.classList.add('gl-on');
