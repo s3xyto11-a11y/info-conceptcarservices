@@ -26,7 +26,8 @@ html[lang="de"] .l-de,html[lang="en"] .l-en,html[lang="bg"] .l-bg,html[lang="zh-
 .gallery-languages button{width:35px;height:42px;border:0;border-radius:2px;background:transparent;color:#aeb4bf;font:500 12px/1 var(--body);cursor:pointer}
 .gallery-languages button:hover,.gallery-languages button[aria-pressed=true]{background:rgba(255,255,255,.12);color:#fff}
 .gallery-main{padding-block:clamp(34px,6vw,80px) clamp(44px,7vw,100px)}
-.gallery-main h1{margin:0;font:700 clamp(38px,6vw,72px)/1 'Inter Tight',var(--body);letter-spacing:-.04em}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/michroma-latin-400-normal.woff2) format('woff2')}
+.gallery-main h1{margin:0;font:400 clamp(28px,4.4vw,56px)/1.1 'Michroma',Verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.3vw,16px);margin-top:32px}
 .photo-grid a{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.16);background:#10141c;cursor:zoom-in}
 .photo-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .26s ease}
@@ -37,7 +38,6 @@ html[lang="de"] .l-de,html[lang="en"] .l-en,html[lang="bg"] .l-bg,html[lang="zh-
 .photo-viewer img{display:block;width:auto;height:auto;max-width:min(934px,calc(100vw - 50px));max-height:min(68vh,620px);max-height:min(68dvh,620px);margin-inline:auto}
 .photo-viewer-header{display:flex;justify-content:flex-end;margin-bottom:8px}
 .photo-viewer-footer{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;min-width:164px;margin-top:8px;contain:inline-size}
-.photo-viewer-footer p{margin:0;text-align:center;font-size:14px;line-height:1.35;color:#ccd5e5;overflow-wrap:anywhere}
 .photo-viewer button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.2);background:#161c28;color:#fff;font:20px/1 var(--body);cursor:pointer}
 .photo-viewer button:hover{background:#243757}
 body:has(.photo-viewer[open]){overflow:hidden}
@@ -71,14 +71,14 @@ body:has(.photo-viewer[open]){overflow:hidden}
 <a href="assets/gallery/img_6342.jpg"><img src="assets/gallery/img_6342-thumb.jpg" loading="lazy" decoding="async" alt="Gelber Autotransporter mit abgedecktem Fahrzeug" data-de="Gelber Autotransporter mit abgedecktem Fahrzeug" data-en="Yellow flatbed transporter carrying a covered vehicle" data-bg="Жълта платформа превозва покрит автомобил" data-zh="载有一辆遮盖车辆的黄色平板运输车"></a>
 <a href="assets/gallery/img_9241.jpg"><img src="assets/gallery/img_9241-thumb.jpg" loading="lazy" decoding="async" alt="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-de="Kompaktes Fahrzeug auf einer beleuchteten Straße bei Nacht" data-en="Compact car on a brightly lit street at night" data-bg="Компактен автомобил на осветена улица през нощта" data-zh="夜间灯光明亮的街道上的小型汽车"></a>
 </div>
-<dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-caption">
+<dialog class="photo-viewer" id="photo-viewer" aria-label="Foto">
 <div class="photo-viewer-header">
 <button type="button" data-close autofocus><span aria-hidden="true">×</span><span class="sr"><span class="l-de">Schließen</span><span class="l-en">Close</span><span class="l-bg">Затвори</span><span class="l-zh" lang="zh-Hans">关闭</span></span></button>
 </div>
 <img alt="">
 <div class="photo-viewer-footer">
 <button type="button" data-previous><span aria-hidden="true">←</span><span class="sr"><span class="l-de">Vorheriges Foto</span><span class="l-en">Previous photo</span><span class="l-bg">Предишна снимка</span><span class="l-zh" lang="zh-Hans">上一张照片</span></span></button>
-<p id="photo-caption" aria-live="polite"></p>
+<span aria-hidden="true"></span>
 <button type="button" data-next><span aria-hidden="true">→</span><span class="sr"><span class="l-de">Nächstes Foto</span><span class="l-en">Next photo</span><span class="l-bg">Следваща снимка</span><span class="l-zh" lang="zh-Hans">下一张照片</span></span></button>
 </div>
 </dialog>
@@ -91,13 +91,11 @@ body:has(.photo-viewer[open]){overflow:hidden}
   // ---------- gallery ----------
   const photoViewer = document.getElementById('photo-viewer');
   const viewerImage = photoViewer.querySelector('img');
-  const photoCaption = document.getElementById('photo-caption');
   let photoIndex = 0;
   const showPhoto = index => {
     photoIndex = (index + photos.length) % photos.length;
     const photo = photos[photoIndex];
     viewerImage.src = photo.href;
-    photoCaption.textContent = photo.querySelector('img').alt;
   };
   photoGrid.addEventListener('click', e => {
     const photo = e.target.closest('a');
@@ -123,7 +121,7 @@ body:has(.photo-viewer[open]){overflow:hidden}
     document.title = titles[lang] + ' – Concept Car Services';
     homeLink.href = 'index.html?lang=' + lang;
     languageButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
-    photos.forEach(photo => { const image = photo.querySelector('img'); image.alt = image.dataset[lang]; });
+    photos.forEach(photo => { const image = photo.querySelector('img'); if (image.dataset[lang]) image.alt = image.dataset[lang]; });
     if (photoViewer.open) showPhoto(photoIndex);
     try { localStorage.setItem('ccs-lang', lang); } catch (e) {}
   };
